@@ -1,0 +1,71 @@
+/* Rumbo Faro: shared palette for the main app and its practical notebook. */
+html.rumbo-faro{
+ --faro-bg:#101b2a;--faro-panel:#1c2c40;--faro-raised:#263b53;
+ --faro-hover:#2d455e;--faro-text:#f6f1e8;--faro-muted:#c8d6e4;
+ --faro-accent:#f6c897;--faro-on-accent:#282018;--faro-line:#49627b;
+ --faro-field:#1b2939;--faro-field-line:#829cb4;
+ --v-ink:var(--faro-bg);--v-panel:var(--faro-panel);--v-line:var(--faro-line);
+ --v-text:var(--faro-text);--v-muted:var(--faro-muted);
+ color-scheme:dark;background:var(--faro-bg)
+}
+html.rumbo-faro body[data-page=inicio]:has(#r2Nav),html.rumbo-faro body[data-page=inicio]{
+ background:var(--faro-bg)!important;color:var(--faro-text)!important;
+ --v-accent:var(--faro-accent);--v-tint:#342d31
+}
+html.rumbo-faro body[data-page=inicio]:has(#r2Nav) .app>.top,
+html.rumbo-faro body[data-page=inicio] .app>.top{
+ background:var(--faro-panel)!important;border-color:var(--faro-line)!important
+}
+html.rumbo-faro body[data-page=inicio] .app #r2Nav.nav.nav button.on{
+ background:#342d31!important;color:var(--faro-accent)!important
+}
+.rumbo-faro #faroPanel,.rumbo-faro #faroTools{color:var(--faro-text)}
+.rumbo-faro #faroPanel :is(.faroTiles article,.faroLearn),
+.rumbo-faro #faroTools{background:var(--faro-panel);border-color:var(--faro-line)}
+.rumbo-faro #faroPanel :is(.faroTiles strong,.faroLearn h2),
+.rumbo-faro #faroTools :is(h2,h3,.rf-row b){color:var(--faro-text)}
+.rumbo-faro #faroPanel :is(.faroTiles p,.faroCases small),
+.rumbo-faro #faroTools :is(p,.rf-tile span,.rf-row small,.rf-form label){color:var(--faro-muted)}
+.rumbo-faro #faroPanel .faroOver,.rumbo-faro #faroPanel .faroTiles :is(a,button),
+.rumbo-faro #faroTools .rf-kicker{color:var(--faro-accent)}
+.rumbo-faro #faroPanel progress{accent-color:var(--faro-accent)}
+.rumbo-faro #faroPanel .faroCases a,.rumbo-faro #faroTools .rf-tile{
+ background:var(--faro-raised);color:var(--faro-text);border:1px solid var(--faro-line)
+}
+.rumbo-faro #faroPanel .faroCases a:nth-child(2){background:#342d31}
+.rumbo-faro #faroPanel .faroCases a:nth-child(3){background:#292f46}
+.rumbo-faro #faroPanel .faroCases a:hover,.rumbo-faro #faroTools .rf-tile:hover{
+ background:var(--faro-hover);border-color:var(--faro-accent)
+}
+.rumbo-faro #faroSim{background:var(--faro-bg);border-color:var(--faro-line)}
+.rumbo-faro #faroTools .rf-row{border-color:var(--faro-line)}
+html.rumbo-faro body[data-page] #faroTools :is(input,select){
+ background:var(--faro-field)!important;color:var(--faro-text)!important;border-color:var(--faro-field-line)!important
+}
+.rumbo-faro #faroTools .rf-form button,.rumbo-faro #faroPanel .faroCta{
+ background:var(--faro-accent);color:var(--faro-on-accent)
+}
+.rumbo-faro .faro-cuaderno{background:var(--faro-bg);color:var(--faro-text)}
+.faro-cuaderno aside{background:var(--faro-panel);border-color:var(--faro-line)}
+.faro-cuaderno :is(header,footer,.asset,.balance){border-color:var(--faro-line)}
+.faro-cuaderno :is(p,small,.muted,.sub,.railLabel,.railfoot,header,header b,footer){color:var(--faro-muted)}
+.faro-cuaderno :is(.eyebrow,.mark,.action){color:var(--faro-accent)}
+.faro-cuaderno .nav[aria-current=page]{background:#342d31;color:var(--faro-accent)}
+.faro-cuaderno :is(.card,.lesson){background:var(--faro-panel);border-color:var(--faro-line);color:var(--faro-text)}
+.faro-cuaderno .lesson:hover{border-color:var(--faro-accent)}
+.faro-cuaderno :is(.tag,.tileIcon,.notice){background:var(--faro-raised);color:var(--faro-text)}
+.faro-cuaderno :is(.badge,.tileIcon.warm){background:#342d31;color:var(--faro-accent)}
+.faro-cuaderno :is(.notice,.selected){border-color:var(--faro-accent)}
+.faro-cuaderno .error{color:#ffb5a9}
+.faro-cuaderno .donut:after{background:var(--faro-panel)}
+.faro-cuaderno .track{background:var(--faro-hover)}
+.faro-cuaderno :is(.track i,.chartBars i){background:var(--faro-accent)}
+.faro-cuaderno label{color:var(--faro-muted)}
+.faro-cuaderno :is(input,select){background:var(--faro-field);color:var(--faro-text);border-color:var(--faro-field-line)}
+.faro-cuaderno :is(button,.btn){background:var(--faro-raised);color:var(--faro-text);border-color:var(--faro-field-line)}
+.faro-cuaderno :is(button,.btn):hover{background:var(--faro-hover);filter:none}
+.faro-cuaderno :is(.primary,.hero .btn,.selected,.skip:focus){background:var(--faro-accent);color:var(--faro-on-accent);border-color:var(--faro-accent)}
+.faro-cuaderno :is(.primary,.hero .btn,.selected):hover{background:#ffdbb7}
+.faro-cuaderno summary{color:var(--faro-text)}
+.faro-cuaderno :focus-visible{outline-color:var(--faro-accent)}
+@media(max-width:760px){.faro-cuaderno aside{border-bottom:1px solid var(--faro-line)}}
