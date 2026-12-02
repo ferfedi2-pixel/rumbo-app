@@ -69,3 +69,43 @@ html.rumbo-faro body[data-page] #faroTools :is(input,select){
 .faro-cuaderno summary{color:var(--faro-text)}
 .faro-cuaderno :focus-visible{outline-color:var(--faro-accent)}
 @media(max-width:760px){.faro-cuaderno aside{border-bottom:1px solid var(--faro-line)}}
+
+/* Home: keep the full artwork separate from the copy so phone crops cannot hide the lighthouse. */
+.rumbo-faro #faroPanel .faroHero{
+ grid-template-columns:minmax(0, .86fr) minmax(0, 1.14fr);grid-template-areas:"copy art";
+ align-items:stretch;padding:0;background:#1a3045
+}
+.rumbo-faro #faroPanel .faroArt{
+ grid-area:art;position:relative;inset:auto;z-index:auto;margin:0;
+ display:grid;place-items:center;min-width:0;background:#1a3045
+}
+.rumbo-faro #faroPanel .faroArt::after{content:none}
+.rumbo-faro #faroPanel .faroArt img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain}
+.rumbo-faro #faroPanel .faroCopy{grid-area:copy;align-self:center;padding:clamp(20px,4vw,48px)}
+.rumbo-faro #faroPanel .faroHero h1{font-size:clamp(29px,4.2vw,54px);line-height:1.04;margin:0 0 15px}
+.rumbo-faro #faroPanel #faroPlan,.rumbo-faro #faroPanel .faroGoal:has(progress[hidden]) #faroProgress{display:none}
+.rumbo-faro #faroPanel .faroTiles strong{margin:5px 0 1px}
+.rumbo-faro #faroTools{padding:0 16px}
+.rumbo-faro #faroTools .faroMore{padding:0;margin:0}
+.rumbo-faro #faroTools summary{display:list-item;cursor:pointer;padding:13px 0;min-height:44px;color:var(--faro-text);font-weight:730}
+.rumbo-faro #faroTools summary::marker{color:var(--faro-accent)}
+.rumbo-faro #faroTools .faroMore[open]{padding-bottom:16px}
+.rumbo-faro #faroTools .rf-grid{margin-top:0}
+.rumbo-faro #faroTools .rf-tile{min-height:68px}
+@media(max-width:640px){
+ .rumbo-faro #faroPanel .faroHero{grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "copy"}
+ .rumbo-faro #faroPanel .faroCopy{padding:14px 16px 16px}
+ .rumbo-faro #faroPanel .faroHero h1{font-size:clamp(28px,8.2vw,38px);margin-bottom:11px}
+ .rumbo-faro #faroPanel .faroTiles{margin:10px 0}
+ .rumbo-faro #faroPanel .faroTiles article{padding:12px}
+ .rumbo-faro #faroTools{margin:10px 0 16px}
+}
+
+/* Earlier mobile rules position the global masthead over Home; keep it in flow above the artwork. */
+@media(max-width:640px){
+ html.rumbo-faro body[data-page=inicio]:has(#r2Nav) .app>.top,
+ html.rumbo-faro body[data-page=inicio] .app>.top{
+  position:relative!important;inset:auto!important;height:auto!important;min-height:58px!important;
+  margin:0 0 10px!important;padding:9px 13px!important
+ }
+}
