@@ -3,7 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f2b4d"><meta name="description" content="RUMBO · cartera personal">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
-<title>RUMBO · Prueba moderna sobre 3.4</title>
+<title>RUMBO · Faro</title>
+<link rel="stylesheet" href="/rumbo-faro.css?v=1">
 <style>
 :root{--bg:#f3eadc;--paper:#fffaf2;--ink:#172235;--mut:#786f63;--nav:#0f2b4d;--nav2:#1b456f;--line:#00000018;--blue:#5688c7;--em:#d65d70;--bond:#39aa7d;--btc:#d59a2e;--eth:#876fca}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;color:var(--ink);font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 8% -5%,#0f2b4d20,transparent 28rem),linear-gradient(#f9f2e8,#eadcca 60%,#f7f0e6)}
@@ -610,6 +611,28 @@ html body[data-page=inicio] .app #inicio{padding-top:0!important;margin-top:8px!
 <div id="faroPanel">
 <section class="faroHero"><div class="faroArt" aria-hidden="true"></div><div class="faroCopy"><span class="faroOver">RUMBO / MI PANEL</span><h1>Tu horizonte <br>financiero.</h1><p>Tu patrimonio, tu meta y la próxima decisión sobre tu cartera.</p><button class="faroCta" onclick="go('rebalanceo')">Repartir mi aportación</button></div></section>
 <div class="faroTiles"><article><span class="faroOver">MI PATRIMONIO</span><strong id="faroSaldo">0 €</strong><p id="faroPlan">Saldo de tu cartera</p><button onclick="go('cartera')">Abrir mi cartera</button></article><article class="faroGoal"><span class="faroOver">MI META</span><strong id="faroGoalName">Define tu objetivo</strong><p id="faroProgress">¿Qué te gustaría cubrir con tu ahorro?</p><progress id="faroBar" max="100" value="0" hidden aria-label="Capital objetivo cubierto"></progress><a id="faroGoalLink" href="/cuaderno.html#meta">Calcular mi meta</a></article></div>
+<section id="faroTools" aria-labelledby="faroToolsTitle">
+<span class="rf-kicker">EXPLORA RUMBO</span><h2 id="faroToolsTitle">De tu plan a la práctica</h2>
+<p>Organiza tu dinero, pon a prueba una decisión y aprende con datos.</p>
+<div class="rf-grid">
+<button class="rf-tile" type="button" onclick="go('cartera')"><b>Mi cartera</b><span>Patrimonio, posiciones y pesos</span></button>
+<a class="rf-tile" href="/cuaderno.html#meta"><b>Mi meta financiera</b><span>Importe, plazo y progreso</span></a>
+<button class="rf-tile" type="button" id="rfOpen" aria-controls="faroSim" aria-expanded="false"><b>Simular una aportación</b><span>Compara antes y después, sin guardar</span></button>
+<button class="rf-tile" type="button" onclick="go('horizonte')"><b>Proyección a largo plazo</b><span>Explora tus supuestos</span></button>
+<a class="rf-tile" href="/cuaderno.html#aula/caida"><b>Laboratorio histórico</b><span>Qué pasó en el mercado y la inflación</span></a>
+<a class="rf-tile" href="/cuaderno.html#aula/pesos"><b>Academia práctica</b><span>Aprende con un caso de rebalanceo</span></a>
+</div>
+<section id="faroSim" hidden aria-labelledby="faroSimTitle">
+<h3 id="faroSimTitle" tabindex="-1">Prueba una aportación sin tocar tu cartera</h3>
+<p>Usa el mismo reparto ponderado de Rumbo. La simulación no guarda ni ejecuta operaciones.</p>
+<form id="rfForm" class="rf-form" novalidate>
+<label>Cartera<select id="rfMode"><option value="demo">Ejemplo 70/30</option><option value="mine">Mi cartera actual</option></select></label>
+<label>Aportación (€)<input id="rfMoney" type="number" min="0" max="100000000" step="0.01" value="500" inputmode="decimal"></label>
+<button type="submit">Comparar reparto</button>
+</form>
+<p id="rfStatus" class="rf-msg" role="status"></p><ul id="rfRows" class="rf-table" aria-label="Comparación por activo"></ul>
+</section>
+</section>
 <section class="faroLearn"><div><span class="faroOver">AULA PRÁCTICA</span><h2>¿Qué harías tú?</h2></div><div class="faroCases"><a href="/cuaderno.html#aula/caida"><small>Mercados · 2022</small><b>¿Venderías tras una caída?</b></a><a href="/cuaderno.html#aula/precios"><small>Inflación · España</small><b>¿Qué compran 100 €?</b></a><a href="/cuaderno.html#aula/pesos"><small>Aportaciones</small><b>El destino de 500 €</b></a></div></section></div>
 <div id="oldFaroHead">  <div class="homeHeroV3">
     <div class="homeSceneryImage" aria-hidden="true"></div>
@@ -1281,5 +1304,5 @@ function render(){renderHome();renderPortfolio();renderReb();renderH()}render();
  new MutationObserver(update).observe(el('homeTotal'),{subtree:true,characterData:true,childList:true});
  window.addEventListener('pageshow',update);window.addEventListener('storage',update);update();
 })();
-</script></body></html>
+</script><script src="/rumbo-faro.js?v=1"></script></body></html>
 

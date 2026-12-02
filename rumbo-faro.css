@@ -1,0 +1,24 @@
+#faroTools{margin:18px 0;padding:clamp(16px,3vw,30px);border:1px solid #c4d2df;border-radius:20px;background:#fff;color:#18324b;scroll-margin-top:90px}
+#faroTools h2,#faroTools h3{margin:0;color:#18324b;line-height:1.15}
+#faroTools p{margin:7px 0 0;color:#40566b}
+#faroTools .rf-kicker{display:block;color:#405b72;font-size:12px;letter-spacing:.13em;font-weight:800;margin-bottom:8px}
+.rf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+#faroTools .rf-tile{min-width:0;min-height:84px;display:grid;align-content:center;gap:4px;text-align:left;background:#edf3f8;color:#18324b;border:1px solid #c4d2df;border-radius:12px;padding:12px 14px;text-decoration:none;font:inherit;cursor:pointer}
+#faroTools .rf-tile:hover{border-color:#386381;background:#e1edf6}
+.rf-tile b{font-size:15px}.rf-tile span{font-size:13px;color:#40566b}
+#faroSim{margin-top:15px;padding:clamp(14px,2.4vw,25px);border:1px solid #b1c6d9;border-radius:16px;background:#f4f8fc;scroll-margin-top:90px}
+#faroSim[hidden]{display:none}
+.rf-form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px;margin:14px 0}
+#faroTools .rf-form label{display:grid;gap:5px;font-weight:720;font-size:14px;color:#18324b;min-width:0}
+#faroTools .rf-form input,#faroTools .rf-form select{min-width:0;width:100%;min-height:44px;background:white;color:#18324b;border:1px solid #849fb6;border-radius:8px;padding:8px}
+#faroTools .rf-form button{min-height:44px;background:#1a3c59;color:white;border:0;border-radius:8px;padding:8px 14px;font-weight:760}
+.rf-table{display:grid;gap:7px;margin:14px 0 0;padding:0;list-style:none}
+.rf-row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:8px;padding:10px 0;border-top:1px solid #cddbe7;align-items:start}
+.rf-row div{min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.rf-row small{display:block;color:#40566b;font-size:11px}
+.rf-row b{color:#19374f;font-size:14px}
+.rf-msg{min-height:1.5em}
+#faroTools :is(button,a,input,select):focus-visible,#faroSimTitle:focus-visible{outline:3px solid #a34a24;outline-offset:3px}
+@media(max-width:670px){.rf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:490px){.rf-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px}.rf-row div:first-child{grid-column:1/-1}.rf-form{grid-template-columns:1fr 1fr}.rf-form button{grid-column:1/-1}}
+@media(max-width:335px){.rf-grid,.rf-form{grid-template-columns:1fr}}
