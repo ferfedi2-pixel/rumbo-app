@@ -136,3 +136,27 @@ html.rumbo-faro .casebook .think{background:#263c49;color:#fff4df;border:1px sol
 html.rumbo-faro .casebook .think:disabled{background:var(--paper-shade);color:var(--paper-muted);border-color:var(--paper-line)}
 html.rumbo-faro .casebook .think:enabled:hover{background:#334e5b}
 html.rumbo-faro .casebook :focus-visible,html.rumbo-faro body #inicio #faroPanel .faroTiles :focus-visible{outline:2px solid var(--paper-link);outline-offset:3px}
+
+/* Each plan retains its identity when selected. */
+html.rumbo-faro #activos #models .model-refugio{--plan-surface:#243e38;--plan-edge:#91cbb4}
+html.rumbo-faro #activos #models .model-horizonte{--plan-surface:#203854;--plan-edge:#94bde6}
+html.rumbo-faro #activos #models .model-cumbre{--plan-surface:#50352d;--plan-edge:#f1b287}
+html.rumbo-faro #activos #models article.model{
+ background:var(--plan-surface)!important;border:1px solid var(--plan-edge)!important;
+ border-inline-start-width:5px!important
+}
+html.rumbo-faro #activos #models article.model.sel{outline:2px solid var(--plan-edge);outline-offset:2px}
+html.rumbo-faro #activos #models article.model h3{color:var(--plan-edge)!important}
+html.rumbo-faro body[data-page] .app #r2Nav.nav.nav{
+ background:#14212c!important;border:1px solid #354450!important;box-shadow:none!important;
+ border-radius:12px!important;min-height:50px!important;padding:2px!important;backdrop-filter:none!important
+}
+html.rumbo-faro body[data-page] .app #r2Nav.nav.nav button{
+ color:#b3bfc9!important;font-weight:500!important;min-height:44px!important;gap:2px!important
+}
+html.rumbo-faro body[data-page] .app #r2Nav.nav.nav button.on{
+ background:transparent!important;color:#f1dec0!important;font-weight:700!important;
+ text-decoration:underline;text-underline-offset:3px
+}
+html.rumbo-faro body[data-page] .app #r2Nav.nav.nav svg{width:18px!important;height:18px!important}
+html.rumbo-faro #faroPanel #faroTools .rf-tile{min-height:44px}
