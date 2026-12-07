@@ -83,7 +83,8 @@ calcNow=function(){
  const V=vals.reduce((z,v)=>z+v,0),adds=allocation(list,vals,A),T=V+A;
  const min=list.some((a,i)=>a.w===0&&vals[i]>0)?Infinity:Math.max(0,...list.filter(a=>a.w>0).map(a=>Number(s.hold[a.id]||0)/(a.w/100)-V));
  $('results').innerHTML=list.map((a,i)=>{const after=vals[i]+adds[i],weight=T?100*after/T:0,diff=weight-a.w,off=Math.abs(diff)>Math.max(5,a.w*.25),paused=adds[i]===0;
- return '<div class="r2-result"><div class="r2-result-top">'+badge(a)+'<div class="r2-result-name"><strong>'+esc(a.short)+'</strong>'+driftMarkup(a,V,vals[i])+'</div><div class="r2-result-value"><span class="'+(paused?'r34-pause':'')+'">'+(paused?'Pausar':'Aportar')+'</span><b>'+exact(adds[i])+'</b></div><button class="asset-more" aria-label="Detalle de '+esc(a.short)+'" aria-expanded="false" onclick="r2Detail(this)">+</button></div><div class="r2-track" aria-label="Peso final '+percent(weight)+'; objetivo '+percent(a.w)+'"><i style="width:'+Math.min(100,weight)+'%;background:'+(off?'#D7A94B':a.color)+'"></i><b style="left:'+a.w+'%"></b></div><div class="r2-detail" hidden><table class="review-allocation-compare" aria-label="Comparación de capital y peso de '+esc(a.short)+'"><thead><tr><th scope="col">Actual</th><th scope="col">Tras aportar</th><th scope="col">Objetivo</th></tr></thead><tbody><tr><td>'+exact(vals[i])+'</td><td>'+exact(after)+'</td><td>'+exact(T*a.w/100)+'</td></tr><tr><td>'+percent(V?vals[i]/V*100:0)+'</td><td>'+percent(weight)+'</td><td>'+percent(a.w)+'</td></tr></tbody></table></div></div>' }).join('');
+ const points=n=>{const x=Math.round(n*100)/100;return (x>0?'+':'')+x.toLocaleString('es-ES',{maximumFractionDigits:2})+' pp'};
+ return '<div class="r2-result"><div class="r2-result-top">'+badge(a)+'<div class="r2-result-name"><strong>'+esc(a.short)+'</strong>'+driftMarkup(a,V,vals[i])+'</div><div class="r2-result-value"><span class="'+(paused?'r34-pause':'')+'">'+(paused?'Pausar':'Aportar')+'</span><b>'+exact(adds[i])+'</b></div><button class="asset-more" aria-label="Detalle de '+esc(a.short)+'" aria-expanded="false" onclick="r2Detail(this)">+</button></div><div class="r2-track" aria-label="Peso final '+percent(weight)+'; objetivo '+percent(a.w)+'"><i style="width:'+Math.min(100,weight)+'%;background:'+(off?'#D7A94B':a.color)+'"></i><b style="left:'+a.w+'%"></b></div><div class="r2-detail" hidden><table class="review-allocation-compare" aria-label="Comparación de capital y peso de '+esc(a.short)+'"><thead><tr><th scope="col">Actual</th><th scope="col">Tras aportar</th><th scope="col">Objetivo</th></tr></thead><tbody><tr><td>'+exact(vals[i])+'</td><td>'+exact(after)+'</td><td>'+exact(T*a.w/100)+'</td></tr><tr><td>'+percent(V?vals[i]/V*100:0)+'</td><td>'+percent(weight)+'</td><td>'+percent(a.w)+'</td></tr><tr class="lf-drift"><td><small>Desviación</small>'+ (V?points(100*vals[i]/V-a.w):'—')+'</td><td><small>Desviación</small>'+ (T?points(diff):'—')+'</td><td><small>Desviación</small>0 pp</td></tr></tbody></table></div></div>' }).join('');
  $('contrib').textContent=money(A);
  let summary=$('r2Residual');if(!summary){summary=document.createElement('details');summary.id='r2Residual';$('results').after(summary)}
  summary.hidden=false;
@@ -133,6 +134,35 @@ function renderScenarioControls(values){
  $('r2EditScenario').textContent=scenarioEditing?'OK':'Editar valores';
  $('r2ScenarioStatus').textContent=scenarioEditing?'Prueba otros valores. Solo se aplican a esta simulación.':s.scenario?.values?'Valores de simulación · tu cartera sigue igual.':model()?'Datos de tu cartera y supuestos de tu plan.':s.type?'Datos de tu cartera · indica la rentabilidad y los costes si los conoces.':'Define tus valores para probar una simulación.';
 }
+const goalBox=document.createElement('section');goalBox.id='lfHorizon';goalBox.className='lf-box';
+goalBox.innerHTML='<h2>Tu libertad financiera</h2><p>Elige tu objetivo de capital y calcula cuándo podrías alcanzarlo.</p><form id="lfForm"><label>Objetivo (€)<input required id="lfTarget" type="number" step=".01" min=".01" max="1000000000"></label><label>Edad actual (opcional)<input id="lfAge" type="number" min="0" max="115" step="1" placeholder="Años cumplidos"></label><button class="btn">Guardar objetivo</button></form><p id="lfEstimate" aria-live="polite"></p><small>Escenario en euros nominales. Se capitaliza cada mes después de costes y se aporta al final del mes. Sin impuestos ni ajuste por inflación. La cifra objetivo es personal y no garantiza unos ingresos.</small>';
+$('r2Projection').before(goalBox);
+const targetValue=()=>s.freedom?.target||300000;
+function monthsToGoal(capital,monthly,factor,target){
+ if(capital>=target)return 0;
+ if(factor===1)return monthly>0?Math.ceil((target-capital)/monthly):Infinity;
+ if(factor===0)return monthly>=target?1:Infinity;
+ if(factor<1 && monthly/(1-factor)<=target)return Infinity;
+ const growth=capital*(factor-1)+monthly;
+ if(growth<=0)return Infinity;
+ return Math.max(1,Math.ceil(Math.log1p((target-capital)*(factor-1)/growth)/Math.log(factor)-1e-10));
+}
+function freedom(values){
+ const t=targetValue(), actual=total(), age=s.freedom?.age, now=new Date();
+ const m=monthsToGoal(values.capital,values.monthly,Math.pow((1+values.rate/100)*(1-values.fee/100),1/12),t);
+ const duration=n=>[Math.floor(n/12)?Math.floor(n/12)+' años':'',n%12?n%12+' meses':''].filter(Boolean).join(' y ');
+ let est='Con estos supuestos el objetivo no se alcanza.';
+ if(m===0)est='El saldo de partida ya cubre el objetivo.';
+ else if(Number.isFinite(m)&&m<=1200){const date=new Date(now.getFullYear(),now.getMonth()+m,1);est='Plazo estimado: '+duration(m)+' · '+date.toLocaleDateString('es-ES',{month:'long',year:'numeric'})+(age!=null?' · edad aproximada: '+(age+Math.floor(m/12))+' años':'')+'.';}
+ else if(Number.isFinite(m))est='El plazo estimado supera los 100 años.';
+ $('lfEstimate').textContent=est+' Partida: '+scenarioEuro.format(values.capital)+' · '+scenarioEuro.format(values.monthly)+'/mes · rentabilidad '+scenarioRate.format(values.rate)+' % y costes '+scenarioRate.format(values.fee)+' % anuales.';
+ const p=actual/t*100;
+ $('faroGoalName').textContent=scenarioEuro.format(t);
+ $('faroProgress').textContent=scenarioRate.format(Math.round(p*10)/10)+' % cubierto · '+scenarioEuro.format(actual)+' acumulados · faltan '+scenarioEuro.format(Math.max(0,t-actual))+'.';
+ $('faroBar').hidden=false;$('faroBar').value=Math.min(100,p);
+}
+$('lfTarget').value=targetValue();$('lfAge').value=s.freedom?.age??'';
+$('lfForm').onsubmit=e=>{e.preventDefault();s.freedom={target:$('lfTarget').valueAsNumber,age:$('lfAge').value===''?null:$('lfAge').valueAsNumber};save();renderH()};
 renderH=function(){
  const values=scenarioValues(),{capital:st,monthly:m,rate,fee}=values,years=scenarioYears(),r=Math.pow((1+rate/100)*(1-fee/100),1/12)-1;
  let val=st,paid=st;const points=[{v:st,p:st}];
@@ -141,7 +171,7 @@ renderH=function(){
  const axis=new Intl.NumberFormat('es-ES',{notation:'compact',maximumFractionDigits:1});
  $('r2Projection').innerHTML='<div class="r2-capital"><span>Capital final · '+years+' años</span><strong>'+money(end.v)+'</strong><small>En euros nominales</small></div><div class="r2-chart-legend"><span><i></i>Capital de partida y aportaciones</span><span><i></i>Valor estimado</span></div><svg class="r2-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolución hipotética hasta '+years+' años. Capital final '+money(end.v)+'"><defs><linearGradient id="mintFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#39c6a3" stop-opacity=".6"/><stop offset="1" stop-color="#39c6a3" stop-opacity=".03"/></linearGradient></defs>'+[0,.25,.5,.75,1].map(t=>'<line x1="52" x2="618" y1="'+y(max*t)+'" y2="'+y(max*t)+'" stroke="#304b58" stroke-dasharray="3 5"/><text x="46" y="'+(y(max*t)+4)+'" text-anchor="end">'+axis.format(max*t)+'</text>').join('')+'<path d="'+area('v')+'" fill="url(#mintFill)"/><path d="'+area('p')+'" fill="#D9CCA8" opacity=".28"/><path d="'+line('p')+'" stroke="#D9CCA8" stroke-width="2" fill="none"/><path d="'+line('v')+'" stroke="#39C6A3" stroke-width="3" fill="none"/>'+[0,Math.round(years/3),Math.round(years*2/3),years].filter((v,i,a)=>a.indexOf(v)===i).map(n=>'<text x="'+x(n)+'" y="274" text-anchor="middle">'+n+' años</text>').join('')+'</svg><div class="r2-projection-totals"><div><span>Capital y aportaciones</span><strong>'+money(end.p)+'</strong></div><div><span>Diferencia estimada</span><strong>'+money(end.v-end.p)+'</strong></div></div>';
  $('r2Years').textContent=years+(years===1?' año':' años');$('r2YearInput').value=years;
- renderScenarioControls(values);
+ renderScenarioControls(values);freedom(values);
 };
 $('r2YearInput').oninput=e=>{s.scenario={years:Number(e.target.value),values:s.scenario?.values??null};save();renderH()};
 $('r2ScenarioForm').onsubmit=e=>{
