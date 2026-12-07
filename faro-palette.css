@@ -172,3 +172,28 @@ html.rumbo-faro #inicio ~ * #r2Nav button.on,html.rumbo-faro body[data-page=inic
 #lfIncome summary,#lfIncome a{color:#684524}#lfIncome summary{cursor:pointer;padding:12px 0;font-weight:650}
 #lfIncome form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}#lfIncome label{font-size:.86rem}#lfIncome input{display:block;width:100%;padding:8px;background:#faf3e6;color:#202b35;border:1px solid #89795f;border-radius:6px;min-height:44px}
 #lfIncome :focus-visible{outline:2px solid #664125;outline-offset:2px}
+
+/* Keep the scrolling page and the menu in separate rows. */
+html.rumbo-faro body[data-page]:has(#r2Nav) .app{
+ display:grid!important;grid-template:"mast" auto "content" minmax(0,1fr) "menu" auto / minmax(0,1fr)!important;
+ height:100vh;height:100dvh;min-height:0!important;padding-bottom:0!important
+}
+html.rumbo-faro body[data-page]:has(#r2Nav) .app>.top{
+ grid-area:mast;position:relative!important;inset:auto!important;z-index:95
+}
+html.rumbo-faro body[data-page] .app>main{
+ grid-area:content;min-height:0;min-width:0;overflow:auto;overscroll-behavior-y:contain;scroll-padding:8px;
+ padding-bottom:12px
+}
+html.rumbo-faro body[data-page]:has(#r2Nav) .app>#r2Nav.nav.nav{
+ grid-area:menu;position:static!important;inset:auto!important;width:100%!important;max-width:none!important;
+ border:0!important;border-top:1px solid #546775!important;border-radius:0!important;
+ margin:0!important;transform:none!important;padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important;
+ background:#172733!important;box-shadow:none!important
+}
+html.rumbo-faro #lfIncome .lf-progress{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+html.rumbo-faro #lfIncome .lf-progress strong{color:#243d4a;font-size:1.55rem}
+html.rumbo-faro #lfIncome .lf-progress span{color:#534c43;font-size:.88rem}
+html.rumbo-faro #lfMeter{width:100%;height:8px;display:block;accent-color:#3e6169;margin:6px 0 12px}
+html.rumbo-faro #lfIncome details{border-top:1px solid #beaf99}html.rumbo-faro #lfIncome summary{line-height:1.4;min-height:44px}
+html.rumbo-faro #lfHorizon summary{color:#f5e1c4;cursor:pointer;font-weight:650}
