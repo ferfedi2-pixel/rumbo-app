@@ -17,7 +17,7 @@ function renderReviewLayout(){
  $('reviewEmptyPortfolio').hidden=active;
  $('reviewComponentsTitle').hidden=!active;
  const overview=$('reviewActivePlan');overview.hidden=!active;
- const theme=s.type==='cumbre'?'#c4b2e5':s.type==='horizonte'?'#97cfda':'#97d4c1';overview.style.setProperty('--plan-color',theme);
+ const theme=s.type==='cumbre'?'#f1b287':s.type==='horizonte'?'#94bde6':'#91cbb4';overview.style.setProperty('--plan-color',theme);
  if(active){
   const blocks=m?[{label:'Renta variable',value:m.blocks.eq,color:'#86b8df'},{label:'Bonos',value:m.blocks.bond,color:'#8cd5bd'},{label:'Cripto',value:m.blocks.crypto,color:'#d6b8e7'}].filter(x=>x.value):list.map(a=>({label:a.short,value:a.w,color:a.color}));
   overview.innerHTML='<div class="review-plan-heading"><div><span class="review-active-label">✓ Plan activo'+(s.type==='custom'?' · Propio':' · RUMBO')+'</span><h2>'+esc(name)+'</h2></div>'+(m?'<span class="review-risk">Riesgo '+m.risk+'/7</span>':'')+'</div><div class="review-plan-bar" role="img" aria-label="'+esc(blocks.map(b=>b.label+' '+pctReview(b.value)).join(', '))+'">'+blocks.map(b=>'<i style="width:'+b.value+'%;background:'+b.color+'"></i>').join('')+'</div><div class="review-block-labels">'+blocks.map(b=>'<span><i style="background:'+b.color+'"></i>'+esc(b.label)+' <b>'+pctReview(b.value)+'</b></span>').join('')+'</div>';
@@ -26,10 +26,9 @@ function renderReviewLayout(){
  const costs=$('reviewPlanCosts');costs.hidden=!active;
  costs.innerHTML='<summary>Costes y criterios del plan <span aria-hidden="true">＋</span></summary><div class="r34-plan-details">'+(m?rumboProductDetails.costTable(list)+rumboProductDetails.selectionNotes(list):'<p>Los activos y los porcentajes de este plan los has definido tú. Consulta el ISIN, la clase y los costes en tu entidad; no deducimos las comisiones solo por el nombre.</p>')+(m?'<p class="r34-note">Riesgo en escala propia; no es el indicador oficial de los fondos. Rentabilidad supuesta para las simulaciones: '+pctReview(m.rate)+' anual, sin garantía. Las fichas conservan la fecha de revisión de sus fuentes.</p>':'')+'</div>';
  const selection=$('models').closest('.card');selection.querySelector('.head h2').textContent=active?'Otros planes':'Elige un plan';
- selection.querySelector('.r2-plan-intro').textContent=active?'Explora otros repartos antes de decidir un cambio.':'Tres repartos de ejemplo. También puedes crear el tuyo.';
+ selection.querySelector('.r2-plan-intro').textContent='Carteras de ejemplo';
  $('models').querySelectorAll('.model').forEach(card=>{
   const isCurrent=card.classList.contains('model-'+s.type);card.hidden=isCurrent;
-  card.querySelector('.model-overline').textContent='PLAN DE EJEMPLO';
   const stat=card.querySelector('.model-stats span:last-child');stat.innerHTML='Supuesto anual <strong>'+pctReview(MODELS[[...card.classList].find(c=>/^model-(refugio|horizonte|cumbre)$/.test(c)).replace('model-','')].rate)+'</strong>';
  });
  $('models').closest('.card').querySelector('.portfolio-footnote').textContent='Riesgo en escala propia. Los rendimientos usados en las simulaciones son hipótesis, no previsiones.';
