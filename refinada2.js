@@ -20,7 +20,7 @@ function badge(a){return '<span class="asset-symbol" style="--asset:'+esc(a.colo
 const nav=document.querySelector('.nav');nav.id='r2Nav';
 nav.innerHTML=[['inicio','Inicio'],['cartera','Cartera'],['rebalanceo','Aportar'],['horizonte','Horizonte']].map(([id,name])=>'<button data-v="'+id+'" aria-label="'+name+'">'+icons[id]+'<span>'+name+'</span></button>').join('');
 nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-const assetPage=document.createElement('section');assetPage.id='activos';assetPage.className='view';assetPage.innerHTML='<div class="r2-heading"><h1>Planes</h1><p>Tu reparto, con toda la información a mano.</p></div><div id="assetCatalog"></div><button class="btn" id="editPlanFromAssets">Editar mi plan</button>';
+const assetPage=document.createElement('section');assetPage.id='activos';assetPage.className='view';assetPage.innerHTML='<div class="r2-heading"><h1>Planes</h1></div><div id="assetCatalog"></div><button class="btn" id="editPlanFromAssets">Editar plan</button>';
 document.querySelector('main').append(assetPage);
 $('editPlanFromAssets').onclick=()=>{customToggle.click()};
 // Los planes se consultan juntos; Cartera queda dedicada a los saldos.
@@ -158,7 +158,7 @@ function freedom(values){
  $('lfEstimate').textContent=est+' Partida: '+scenarioEuro.format(values.capital)+' · '+scenarioEuro.format(values.monthly)+'/mes · rentabilidad '+scenarioRate.format(values.rate)+' % y costes '+scenarioRate.format(values.fee)+' % anuales.';
  const p=actual/t*100;
  $('faroGoalName').textContent=scenarioEuro.format(t);
- $('faroProgress').textContent=scenarioRate.format(Math.round(p*10)/10)+' % cubierto · '+scenarioEuro.format(actual)+' acumulados · faltan '+scenarioEuro.format(Math.max(0,t-actual))+'.';
+ $('faroProgress').textContent=scenarioRate.format(Math.round(p*10)/10)+' % cubierto';
  $('faroBar').hidden=false;$('faroBar').value=Math.min(100,p);
 }
 $('lfTarget').value=targetValue();$('lfAge').value=s.freedom?.age??'';
