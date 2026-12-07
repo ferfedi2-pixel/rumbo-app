@@ -17,7 +17,7 @@ function renderReviewLayout(){
  $('reviewEmptyPortfolio').hidden=active;
  $('reviewComponentsTitle').hidden=!active;
  const overview=$('reviewActivePlan');overview.hidden=!active;
- const theme=s.type==='cumbre'?'#f1b287':s.type==='horizonte'?'#94bde6':'#91cbb4';overview.style.setProperty('--plan-color',theme);
+ const theme=s.type==='cumbre'?'#f1b287':s.type==='horizonte'?'#91cbb4':'#94bde6';overview.style.setProperty('--plan-color',theme);
  if(active){
   const blocks=m?[{label:'Renta variable',value:m.blocks.eq,color:'#86b8df'},{label:'Bonos',value:m.blocks.bond,color:'#8cd5bd'},{label:'Cripto',value:m.blocks.crypto,color:'#d6b8e7'}].filter(x=>x.value):list.map(a=>({label:a.short,value:a.w,color:a.color}));
   overview.innerHTML='<div class="review-plan-heading"><div><span class="review-active-label">✓ Plan activo'+(s.type==='custom'?' · Propio':' · RUMBO')+'</span><h2>'+esc(name)+'</h2></div>'+(m?'<span class="review-risk">Riesgo '+m.risk+'/7</span>':'')+'</div><div class="review-plan-bar" role="img" aria-label="'+esc(blocks.map(b=>b.label+' '+pctReview(b.value)).join(', '))+'">'+blocks.map(b=>'<i style="width:'+b.value+'%;background:'+b.color+'"></i>').join('')+'</div><div class="review-block-labels">'+blocks.map(b=>'<span><i style="background:'+b.color+'"></i>'+esc(b.label)+' <b>'+pctReview(b.value)+'</b></span>').join('')+'</div>';
