@@ -109,3 +109,30 @@ html.rumbo-faro body[data-page] #faroTools :is(input,select){
   margin:0 0 10px!important;padding:9px 13px!important
  }
 }
+
+/* Warm reading surfaces on the night-blue shell. */
+html.rumbo-faro{
+ --paper:#efe1ca;--paper-shade:#e6d5b9;--paper-ink:#272e34;--paper-muted:#565047;
+ --paper-link:#75431f;--paper-line:#c4ae8c
+}
+html.rumbo-faro body #inicio #faroPanel .faroTiles article{
+ background:var(--paper)!important;border-color:var(--paper-line)!important;color:var(--paper-ink)!important;
+ box-shadow:0 3px 12px #07111a26;border-radius:12px
+}
+html.rumbo-faro body #inicio #faroPanel .faroTiles article.faroGoal{background:var(--paper-shade)!important}
+html.rumbo-faro body #inicio #faroPanel .faroTiles article :is(strong,b){color:var(--paper-ink)!important}
+html.rumbo-faro body #inicio #faroPanel .faroTiles article :is(p,.faroOver){color:var(--paper-muted)!important}
+html.rumbo-faro body #inicio #faroPanel .faroTiles article :is(a,button){color:var(--paper-link)!important}
+html.rumbo-faro body #inicio #faroPanel .faroTiles progress{accent-color:var(--paper-link)}
+html.rumbo-faro .faro-cuaderno .casebook{
+ background:var(--paper);border:1px solid var(--paper-line);color:var(--paper-ink);
+ padding:clamp(18px,3vw,30px);box-shadow:0 6px 22px #08121838
+}
+html.rumbo-faro .casebook :is(.scene,strong,.case-result p){color:var(--paper-ink)}
+html.rumbo-faro .casebook :is(summary,.source,.turns a){color:var(--paper-link)}
+html.rumbo-faro .casebook .turns small{color:var(--paper-muted)}
+html.rumbo-faro .casebook :is(.turns,.case-result){border-color:var(--paper-line)}
+html.rumbo-faro .casebook .think{background:#263c49;color:#fff4df;border:1px solid #263c49}
+html.rumbo-faro .casebook .think:disabled{background:var(--paper-shade);color:var(--paper-muted);border-color:var(--paper-line)}
+html.rumbo-faro .casebook .think:enabled:hover{background:#334e5b}
+html.rumbo-faro .casebook :focus-visible,html.rumbo-faro body #inicio #faroPanel .faroTiles :focus-visible{outline:2px solid var(--paper-link);outline-offset:3px}
