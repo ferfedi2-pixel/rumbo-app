@@ -102,7 +102,7 @@ const scenarioFields=[
  {key:'fee',label:'Costes anuales',unit:'%',min:0,max:100}
 ];
 const legacyH=document.createElement('div');legacyH.hidden=true;legacyH.append(...$('horizonte').childNodes);
-$('horizonte').innerHTML=`<div class="r2-heading"><span class="r2-eyebrow">SIMULACIÓN · HIPOTÉTICO</span><h1>Horizonte</h1><p>El tiempo también forma parte de tu plan.</p></div>
+$('horizonte').innerHTML=`<div class="r2-heading"><h1>Horizonte</h1></div>
 <div id="r2Projection"></div><div class="r2-horizon-controls">
  <label for="r2YearInput">Horizonte <strong id="r2Years"></strong></label><input id="r2YearInput" aria-label="Horizonte en años" type="range" min="1" max="30" step="1">
  <form id="r2ScenarioForm">
@@ -135,13 +135,16 @@ function renderScenarioControls(values){
  $('r2ScenarioStatus').textContent=scenarioEditing?'Prueba otros valores. Solo se aplican a esta simulación.':s.scenario?.values?'Valores de simulación · tu cartera sigue igual.':model()?'Datos de tu cartera y supuestos de tu plan.':s.type?'Datos de tu cartera · indica la rentabilidad y los costes si los conoces.':'Define tus valores para probar una simulación.';
 }
 const goalBox=document.createElement('section');goalBox.id='lfHorizon';goalBox.className='lf-box';
-goalBox.innerHTML='<h2>Tu libertad financiera</h2><p>Elige tu objetivo de capital y calcula cuándo podrías alcanzarlo.</p><form id="lfForm"><label>Objetivo (€)<input required id="lfTarget" type="number" step=".01" min=".01" max="1000000000"></label><label>Tu edad actual (opcional)<input id="lfAge" type="number" min="0" max="115" step="1" placeholder="Tu edad actual"></label><button class="btn">Guardar objetivo</button></form><p id="lfEstimate" aria-live="polite"></p><small>Escenario en euros nominales. Se capitaliza cada mes después de costes y se aporta al final del mes. Sin impuestos ni ajuste por inflación. La cifra objetivo es personal y no garantiza unos ingresos.</small>';
+goalBox.innerHTML='<details><summary>Plazo del objetivo</summary><form id="lfForm"><label>Objetivo (€)<input required id="lfTarget" type="number" step=".01" min=".01" max="1000000000"></label><label>Tu edad actual (opcional)<input id="lfAge" type="number" min="0" max="115" step="1" placeholder="Tu edad actual"></label><button class="btn">Guardar objetivo</button></form><p id="lfEstimate" aria-live="polite"></p><small>Escenario en euros nominales. Se capitaliza cada mes después de costes y se aporta al final del mes. Sin impuestos ni ajuste por inflación. </small></details>';
 $('r2Projection').before(goalBox);
 const targetValue=()=>s.freedom?.target||300000;
 
 const drawBox=document.createElement('section');
 drawBox.id='lfIncome';drawBox.tabIndex=-1;
-drawBox.innerHTML=`<h2>¿Cuánto podría retirar?</h2><p id="lfBasis"></p><div id="lfIncomeResult" aria-live="polite"></div>
+drawBox.innerHTML=`<h2>Libertad financiera</h2><div class="lf-progress"><strong id="lfGoalTotal"></strong><span id="lfRatio"></span></div><progress id="lfMeter" max="100" aria-label="Objetivo cubierto"></progress>
+<details id="lfDisclosure"><summary>¿Cuánto podría retirar al alcanzar mi objetivo?</summary>
+<div id="lfIncomeResult" aria-live="polite"></div>
+<details><summary>Hasta la pensión</summary><div id="lfBridge"></div></details>
 <details id="lfOptions"><summary>Editar valores</summary><form id="lfDrawForm">
 <label>Capital objetivo (€)<input name="target" type="number" min=".01" max="1000000000" step=".01" required></label>
 <label>Rentabilidad anual (%)<input name="rate" type="number" min="-100" max="100" step="any" required></label>
@@ -150,7 +153,7 @@ drawBox.innerHTML=`<h2>¿Cuánto podría retirar?</h2><p id="lfBasis"></p><div i
 <label>Puente (€/mes)<input name="first" type="number" min="0" max="10000000" step=".01" required></label>
 <label>Complemento (€/mes)<input name="second" type="number" min="0" max="10000000" step=".01" required></label>
 <button class="btn">Guardar</button></form></details>
-<details><summary>Cómo se calcula</summary><p>Simulación de 30 años desde que alcanzas el objetivo. Los importes se expresan en euros del inicio de las retiradas. Cada mes se aplica la rentabilidad después de costes e inflación y se retira al final del mes. El complemento es lo que sale de tu cartera una vez que cobras la pensión.</p><p>Las caídas tempranas pueden agotar el saldo antes. El modelo usa una rentabilidad constante. En fondos, la tributación depende de la ganancia al reembolsar. Comprueba tu pensión y tus cotizaciones antes de fijar el puente.</p><p><a href="https://www.cnmv.es/DocPortal/Publicaciones/Guias/GuiaFiscalidadFondosInversion2026.pdf">CNMV</a> · <a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28472">Seguridad Social</a> · <a href="https://www.schwab.com/learn/story/timing-matters-understanding-sequence-returns-risk">Riesgo de retiradas</a> · 7 dic 2026</p></details>`;
+<details><summary>Supuestos</summary><p id="lfBasis"></p><p>La retirada estimada mantiene el poder adquisitivo si se cumple la rentabilidad supuesta.</p><p>Simulación de 30 años desde que alcanzas el objetivo. Los importes se expresan en euros del inicio de las retiradas. Cada mes se aplica la rentabilidad después de costes e inflación y se retira al final del mes. El complemento es lo que sale de tu cartera una vez que cobras la pensión.</p><p>Las caídas tempranas pueden agotar el saldo antes. El modelo usa una rentabilidad constante. En fondos, la tributación depende de la ganancia al reembolsar. Comprueba tu pensión y tus cotizaciones antes de fijar el puente.</p><p><a href="https://www.cnmv.es/DocPortal/Publicaciones/Guias/GuiaFiscalidadFondosInversion2026.pdf">CNMV</a> · <a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28472">Seguridad Social</a> · <a href="https://www.schwab.com/learn/story/timing-matters-understanding-sequence-returns-risk">Riesgo de retiradas</a> · 7 dic 2026</p></details></details>`;
 goalBox.before(drawBox);
 const drawDefaults={inflation:2,bridge:15,first:1500,second:600};
 const drawRate=v=>model()||s.type||s.scenario?.values?v.rate:6;
@@ -172,7 +175,12 @@ function renderIncome(v){
  const euros=n=>wholeEuro.format(n);
  $('lfBasis').textContent=euros(target)+' · '+scenarioRate.format(rate)+' % anual supuesto · inflación '+scenarioRate.format(opts.inflation)+' % · costes '+scenarioRate.format(v.fee)+' %';
  const row=(phase,draw,end)=>'<tr><th scope="row">'+phase+'</th><td>'+euros(draw)+'</td><td>'+euros(end)+'</td></tr>';
- $('lfIncomeResult').innerHTML='<p class="lf-lead">'+(monthly>=0?'<strong>'+euros(monthly)+'/mes</strong> para mantener el poder adquisitivo del capital en este escenario.':'Con estos supuestos el capital pierde poder adquisitivo incluso sin retiradas.')+'</p><table><caption>Si usas el capital como puente</caption><thead><tr><th>Etapa</th><th>Bruto/mes</th><th>Saldo final</th></tr></thead><tbody>'+(opts.bridge?row('Puente · '+opts.bridge+' años',opts.first,atPension):'')+(opts.bridge<30?row('Con pensión · '+(30-opts.bridge)+' años',opts.second,balance):'')+'</tbody></table><p>'+(shortfall?'El saldo no cubre la retirada prevista en el mes '+shortfall+'.':'Saldo estimado tras 30 años. Las retiradas aumentan con la inflación.')+'</p>';
+ const covered=total()/target*100;
+ $('lfGoalTotal').textContent=euros(target);
+ $('lfRatio').textContent=scenarioRate.format(Math.round(covered*10)/10)+' % cubierto';
+ $('lfMeter').value=Math.min(100,covered);
+ $('lfIncomeResult').innerHTML=monthly>=0?'<p class="lf-lead"><strong>'+euros(monthly)+'/mes</strong>Brutos estimados para conservar el capital real.</p>':'<p>El capital pierde poder adquisitivo incluso sin retiradas.</p>';
+ $('lfBridge').innerHTML='<table><caption>Euros del inicio de las retiradas</caption><thead><tr><th>Etapa</th><th>Bruto/mes</th><th>Saldo final</th></tr></thead><tbody>'+(opts.bridge?row('Puente · '+opts.bridge+' años',opts.first,atPension):'')+(opts.bridge<30?row('Pensión · '+(30-opts.bridge)+' años',opts.second,balance):'')+'</tbody></table>'+(shortfall?'<p>Saldo insuficiente en el mes '+shortfall+'.</p>':'');
  const fields=$('lfDrawForm').elements;
  if(!$('lfOptions').open)for(const [key,val] of Object.entries({target,rate,...opts}))fields.namedItem(key).value=val;
 }
@@ -184,7 +192,7 @@ $('lfDrawForm').onsubmit=e=>{
  s.freedom={...s.freedom,target:n('target')};$('lfTarget').value=n('target');$('lfOptions').open=false;
  save();renderH();
 };
-$('faroGoalLink').onclick=e=>{e.preventDefault();go('horizonte');requestAnimationFrame(()=>{drawBox.scrollIntoView({block:'start'});drawBox.focus({preventScroll:true})})};
+$('faroGoalLink').onclick=e=>{e.preventDefault();$('lfDisclosure').open=false;go('horizonte');requestAnimationFrame(()=>{drawBox.scrollIntoView({block:'start'});drawBox.focus({preventScroll:true})})};
 
 function monthsToGoal(capital,monthly,factor,target){
  if(capital>=target)return 0;
@@ -242,7 +250,7 @@ $('r2UsePortfolio').onclick=()=>{
  $('r2ScenarioStatus').textContent='Datos de tu cartera aplicados.';
 };
 const goWithReviewNav=go;
-go=function(id){if(id!=='horizonte')scenarioEditing=false;goWithReviewNav(id)};
+go=function(id){if(id!=='horizonte'){scenarioEditing=false;$('lfDisclosure').open=false}goWithReviewNav(id);document.querySelector('.app > main').scrollTop=0};
 // Los importes se validan y guardan juntos. El reparto solo usa saldos confirmados.
 const balanceList=$('holds'),balanceForm=document.createElement('form');
 balanceForm.id='r34BalanceForm';balanceList.before(balanceForm);balanceForm.append(balanceList);
@@ -299,7 +307,7 @@ function polish(){
  $('homeTotal').textContent=money(total());
 
 }
-const footer=document.createElement('footer');footer.className='r2-footer';footer.textContent='Invertir implica riesgo de pérdida.';document.querySelector('main').after(footer);
+const footer=document.createElement('footer');footer.className='r2-footer';footer.textContent='Invertir implica riesgo de pérdida.';document.querySelector('main').append(footer);
 for(const ext of ['JSON','CSV']){let b=document.createElement('button');b.className='btn ghost';b.textContent='Exportar '+ext;b.onclick=()=>{const data=ext==='JSON'?JSON.stringify(s,null,2):'Activo;Capital actual;Peso objetivo\r\n'+assets().map(a=>[a.short,s.hold[a.id]||0,a.w].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+data],{type:ext==='JSON'?'application/json':'text/csv'})),link=document.createElement('a');link.href=url;link.download='rumbo-refinada-2.'+ext.toLowerCase();link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('settingsActions').append(b)}
 render();go('inicio');
 })();
