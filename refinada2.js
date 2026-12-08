@@ -95,6 +95,7 @@ calcNow=function(){
 };
 window.r2Detail=b=>{const d=b.closest('.r2-result').querySelector('.r2-detail');d.hidden=!d.hidden;b.textContent=d.hidden?'+':'−';b.setAttribute('aria-expanded',String(!d.hidden))};
 // Horizonte: simulación en euros nominales, con supuestos independientes de la cartera.
+const maxProjectionYears=50;
 const scenarioFields=[
  {key:'capital',label:'Saldo de partida',unit:'€',min:0,max:1e9},
  {key:'monthly',label:'Aportación mensual',unit:'€',min:0,max:1e9},
@@ -104,7 +105,7 @@ const scenarioFields=[
 const legacyH=document.createElement('div');legacyH.hidden=true;legacyH.append(...$('horizonte').childNodes);
 $('horizonte').innerHTML=`<div class="r2-heading"><h1>Horizonte</h1></div>
 <div id="r2Projection"></div><div class="r2-horizon-controls">
- <label for="r2YearInput">Horizonte <strong id="r2Years"></strong></label><input id="r2YearInput" aria-label="Horizonte en años" type="range" min="1" max="30" step="1">
+ <label for="r2YearInput">Horizonte <strong id="r2Years"></strong></label><input id="r2YearInput" aria-label="Horizonte en años" type="range" min="1" max="${maxProjectionYears}" step="1">
  <form id="r2ScenarioForm">
   <div class="r2-fields">${scenarioFields.map(({key,label,unit,min,max})=>`<div class="r2-scenario-field"><label for="scenario-${key}">${label}<span class="r2-scenario-unit" hidden> (${unit})</span></label><output id="scenario-display-${key}"></output><input id="scenario-${key}" type="number" inputmode="decimal" min="${min}" max="${max}" step="any" required disabled hidden></div>`).join('')}</div>
   <div class="r2-scenario-actions"><button type="button" class="btn ghost" id="r2UsePortfolio">Usar mi cartera</button><button type="submit" class="btn" id="r2EditScenario">Editar valores</button></div>
@@ -114,7 +115,7 @@ $('horizonte').innerHTML=`<div class="r2-heading"><h1>Horizonte</h1></div>
 </div>`;
 $('horizonte').append(legacyH);
 let scenarioEditing=false;
-const scenarioYears=()=>Math.min(30,Math.max(1,Math.round(Number(s.scenario?.years)||30)));
+const scenarioYears=()=>Math.min(maxProjectionYears,Math.max(1,Math.round(Number(s.scenario?.years)||maxProjectionYears)));
 function portfolioScenario(){
  const active=model();
  const fee=active?(window.rumboProductDetails?.weightedAnnualCost(assets().filter(a=>a.w>0))??0):0;
@@ -226,7 +227,8 @@ renderH=function(){
  const end=points.at(-1),max=Math.max(1,...points.flatMap(p=>[p.v,p.p]))*1.08,W=640,H=280,x=i=>52+i/years*566,y=v=>H-30-v/max*(H-55),line=k=>points.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(p[k]).toFixed(1)).join(' '),area=k=>line(k)+'L'+x(years)+','+(H-30)+'L52,'+(H-30)+'Z';
  const axis=new Intl.NumberFormat('es-ES',{notation:'compact',maximumFractionDigits:1});
  $('r2Projection').innerHTML='<div class="r2-capital"><span>Capital final · '+years+' años</span><strong>'+money(end.v)+'</strong><small>En euros nominales</small></div><div class="r2-chart-legend"><span><i></i>Capital de partida y aportaciones</span><span><i></i>Valor estimado</span></div><svg class="r2-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolución hipotética hasta '+years+' años. Capital final '+money(end.v)+'"><defs><linearGradient id="mintFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#39c6a3" stop-opacity=".6"/><stop offset="1" stop-color="#39c6a3" stop-opacity=".03"/></linearGradient></defs>'+[0,.25,.5,.75,1].map(t=>'<line x1="52" x2="618" y1="'+y(max*t)+'" y2="'+y(max*t)+'" stroke="#304b58" stroke-dasharray="3 5"/><text x="46" y="'+(y(max*t)+4)+'" text-anchor="end">'+axis.format(max*t)+'</text>').join('')+'<path d="'+area('v')+'" fill="url(#mintFill)"/><path d="'+area('p')+'" fill="#D9CCA8" opacity=".28"/><path d="'+line('p')+'" stroke="#D9CCA8" stroke-width="2" fill="none"/><path d="'+line('v')+'" stroke="#39C6A3" stroke-width="3" fill="none"/>'+[0,Math.round(years/3),Math.round(years*2/3),years].filter((v,i,a)=>a.indexOf(v)===i).map(n=>'<text x="'+x(n)+'" y="274" text-anchor="middle">'+n+' años</text>').join('')+'</svg><div class="r2-projection-totals"><div><span>Capital y aportaciones</span><strong>'+money(end.p)+'</strong></div><div><span>Diferencia estimada</span><strong>'+money(end.v-end.p)+'</strong></div></div>';
- $('r2Years').textContent=years+(years===1?' año':' años');$('r2YearInput').value=years;
+ $('r2Years').textContent=years+(years===1?' año':' años');const slider=$('r2YearInput');slider.value=years;
+ slider.style.setProperty('--elapsed',100*(years-1)/(maxProjectionYears-1)+'%');
  renderScenarioControls(values);freedom(values);renderIncome(values);
 };
 $('r2YearInput').oninput=e=>{s.scenario={years:Number(e.target.value),values:s.scenario?.values??null};save();renderH()};
