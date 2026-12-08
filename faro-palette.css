@@ -189,7 +189,7 @@ html.rumbo-faro body[data-page]:has(#r2Nav) .app>#r2Nav.nav.nav{
  grid-area:menu;position:static!important;inset:auto!important;width:100%!important;max-width:none!important;
  border:0!important;border-top:1px solid #546775!important;border-radius:0!important;
  margin:0!important;transform:none!important;padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important;
- background:#172733!important;box-shadow:none!important
+ background:#dfd3bf!important;box-shadow:none!important
 }
 html.rumbo-faro #lfIncome .lf-progress{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 html.rumbo-faro #lfIncome .lf-progress strong{color:#243d4a;font-size:1.55rem}
@@ -212,3 +212,20 @@ html.rumbo-faro #lfHorizon summary{color:#f5e1c4;cursor:pointer;font-weight:650}
 .rumbo-faro #faroPanel .faroTiles :is(a,button){min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .rumbo-faro #faroTools .rf-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
 @media(max-width:640px){.rumbo-faro #faroPanel .faroTiles{grid-template-columns:minmax(0,1fr)}}
+
+html.rumbo-faro body[data-page]:has(#r2Nav) .app>#r2Nav.nav.nav button{
+ color:#3e4449!important;background:transparent!important
+}
+html.rumbo-faro body[data-page]:has(#r2Nav) .app>#r2Nav.nav.nav button.on{
+ background:#273e4d!important;color:#fff4de!important
+}
+html.rumbo-faro #horizonte #r2YearInput{
+ appearance:none;width:100%;height:44px;padding:0!important;margin:0;
+ background:transparent!important;border:0!important;box-shadow:none!important;cursor:pointer;accent-color:#f5b670;
+ --rail:linear-gradient(to right,#f5b670 var(--elapsed),#637888 var(--elapsed))
+}
+#r2YearInput::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:var(--rail)}
+#r2YearInput::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-8px;border:3px solid #fff0da;border-radius:50%;background:#a25427}
+#r2YearInput::-moz-range-track{height:6px;border-radius:4px;background:var(--rail)}
+#r2YearInput::-moz-range-thumb{width:16px;height:16px;border:3px solid #fff0da;border-radius:50%;background:#a25427}
+#r2YearInput:focus-visible{outline:2px solid #f5b670;outline-offset:2px}
