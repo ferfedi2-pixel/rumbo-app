@@ -214,7 +214,7 @@ function freedom(values){
  $('lfEstimate').textContent=est+' Partida: '+scenarioEuro.format(values.capital)+' · '+scenarioEuro.format(values.monthly)+'/mes · rentabilidad '+scenarioRate.format(values.rate)+' % y costes '+scenarioRate.format(values.fee)+' % anuales.';
  const p=actual/t*100;
  $('faroGoalName').textContent=scenarioEuro.format(t);
- $('faroProgress').textContent=scenarioRate.format(Math.round(p*10)/10)+' % cubierto';
+ $('faroProgress').textContent=p.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' %';
  $('faroBar').hidden=false;$('faroBar').value=Math.min(100,p);
 }
 $('lfTarget').value=targetValue();$('lfAge').value=s.freedom?.age??'';
