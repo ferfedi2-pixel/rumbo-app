@@ -229,3 +229,11 @@ html.rumbo-faro #horizonte #r2YearInput{
 #r2YearInput::-moz-range-track{height:6px;border-radius:4px;background:var(--rail)}
 #r2YearInput::-moz-range-thumb{width:16px;height:16px;border:3px solid #fff0da;border-radius:50%;background:#a25427}
 #r2YearInput:focus-visible{outline:2px solid #f5b670;outline-offset:2px}
+
+#rebalanceo .goal-coverage,#rebalanceo .goal-unavailable{margin:12px 8px 4px 38px}
+#rebalanceo .goal-scale,#rebalanceo .goal-readings{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font-size:.81rem;color:#c3d0db}
+#rebalanceo .goal-track{position:relative;background:#354359;height:6px;border-radius:4px;margin:6px 0 8px}
+#rebalanceo .goal-track b{display:block;height:100%;border-radius:4px}
+#rebalanceo .goal-track i{position:absolute;top:-3px;height:12px;width:3px;transform:translateX(-50%);background:#fff2da;border-radius:2px;box-shadow:0 0 0 1px #253446}
+#rebalanceo .goal-readings strong{color:#f5f0e8;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rebalanceo .goal-unavailable{color:#c3d0db;font-size:.85rem}
