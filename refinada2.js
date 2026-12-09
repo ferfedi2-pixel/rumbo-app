@@ -324,5 +324,46 @@ function polish(){
 }
 const footer=document.createElement('footer');footer.className='r2-footer';footer.textContent='Invertir implica riesgo de pérdida.';document.querySelector('main').append(footer);
 for(const ext of ['JSON','CSV']){let b=document.createElement('button');b.className='btn ghost';b.textContent='Exportar '+ext;b.onclick=()=>{const data=ext==='JSON'?JSON.stringify(s,null,2):'Activo;Capital actual;Peso objetivo\r\n'+assets().map(a=>[a.short,s.hold[a.id]||0,a.w].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+data],{type:ext==='JSON'?'application/json':'text/csv'})),link=document.createElement('a');link.href=url;link.download='rumbo-refinada-2.'+ext.toLowerCase();link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('settingsActions').append(b)}
+
+function readPortfolioCopy(text){
+ const data=JSON.parse(text.replace(/^\uFEFF/,''));
+ const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ const number=(x,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isFinite(x)&&x>=min&&x<=max;
+ const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]+$/.test(x)&&!(x in Object.prototype)&&x!=='prototype';
+ const amounts=x=>object(x)&&Object.entries(x).every(([k,v])=>id(k)&&number(v));
+ const asset=x=>object(x)&&id(x.id)&&typeof x.name==='string'&&/^#[a-f0-9]{6}$/i.test(x.color);
+ const invalid=()=>{throw Error('Selecciona el JSON exportado desde Ajustes de RUMBO.')};
+ if(!object(data)||!(data.type===null||data.type==='custom'||Object.hasOwn(MODELS,data.type))||
+    !amounts(data.hold)||!Array.isArray(data.custom)||!data.custom.every(x=>asset(x)&&number(x.pct,0,100))||
+    !number(data.money)||!object(data.market)||!number(data.market.em,0,100)||!number(data.market.eth,0,100))invalid();
+ if(data.assetArchive&&(!object(data.assetArchive)||!Object.entries(data.assetArchive).every(([k,v])=>id(k)&&asset(v))))invalid();
+ if(data.contributions&&(!Array.isArray(data.contributions)||!data.contributions.every(x=>object(x)&&typeof x.at==='string'&&number(x.amount)&&amounts(x.allocations))))invalid();
+ if(data.planHistory&&!Array.isArray(data.planHistory))invalid();
+ const scenario=data.scenario?.values;
+ if(scenario&&(!object(scenario)||!number(scenario.capital)||!number(scenario.monthly)||!number(scenario.rate,-100,100)||!number(scenario.fee,0,100)))invalid();
+ if(data.freedom&&(!number(data.freedom.target,.01)||data.freedom.age!=null&&!number(data.freedom.age,0,115)))invalid();
+ if(data.drawdown&&(!number(data.drawdown.first)||!number(data.drawdown.second)||!number(data.drawdown.inflation,0,50)||!Number.isInteger(data.drawdown.bridge)||!number(data.drawdown.bridge,0,30)))invalid();
+ const copy={};
+ for(const k of ['user','type','customName','customRate','custom','hold','money','market','assetArchive','planSetAt','planHistory','transitionByContributions','contributions','scenario','freedom','drawdown'])
+  if(Object.hasOwn(data,k))copy[k]=data[k];
+ return copy;
+}
+const filePicker=document.createElement('input');filePicker.type='file';filePicker.accept='.json,application/json';filePicker.hidden=true;
+const restore=document.createElement('button');restore.type='button';restore.className='btn ghost';restore.textContent='Importar copia';
+const importStatus=document.createElement('p');importStatus.setAttribute('role','status');
+$('settingsActions').append(restore,filePicker,importStatus);
+restore.onclick=()=>{filePicker.value='';filePicker.click()};
+filePicker.onchange=async()=>{
+ const file=filePicker.files[0];if(!file)return;
+ try{
+  const snapshot=localStorage.getItem(KEY);
+  const copy=readPortfolioCopy(await file.text());
+  const balance=Object.values(copy.hold).reduce((sum,v)=>sum+v,0);
+  if(!confirm('¿Cargar esta copia con '+scenarioEuro.format(balance)+' de saldo? Sustituirá los datos de RUMBO en este navegador.'))return;
+  if(snapshot!==localStorage.getItem(KEY))throw Error('La cartera cambió mientras abrías la copia. Vuelve a importarla.');
+  localStorage.setItem(KEY,JSON.stringify(copy));location.reload();
+ }catch(error){importStatus.textContent=error instanceof SyntaxError?'El archivo no contiene una copia JSON válida.':error.message}
+};
+
 render();go('inicio');
 })();
