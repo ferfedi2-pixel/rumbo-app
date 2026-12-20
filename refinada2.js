@@ -89,7 +89,7 @@ function goalCoverage(asset,level){
  const color=/^#[0-9a-f]{6}$/i.test(asset.color)?asset.color:'#93bfdf';
  return `<div class="goal-coverage">
   <div class="goal-track" aria-hidden="true"><b style="width:${Math.min(100,level)}%;background:${color}"></b></div>
-  <div class="goal-readings"><span>Tras aportar <strong>${asPercent(level)}</strong> del objetivo</span></div>
+  <div class="goal-readings"><span>Tras aportar <strong>${asPercent(level)}</strong></span></div>
  </div>`;
 }
 function resultRow(a,i,value,added,V,T){
@@ -100,10 +100,9 @@ function resultRow(a,i,value,added,V,T){
   ['Tras aportar',exact(after),asPercent(T?100*after/T:null),next],
   ['Objetivo',exact(T*a.w/100),asPercent(a.w),a.w?100:null]
  ];
- const row=(key,label='')=>'<tr>'+columns.map(c=>{
-  const n=c[3];
-  const val=key===3?asPercent(n):key===4?asPercent(n===null?null:n-100,true):c[key];
-  return '<td>'+(label?'<small>'+label+'</small>':'')+val+'</td>';
+ const row=(key,label)=>'<tr>'+columns.map(c=>{
+  const val=key===3?asPercent(c[3]===null?null:c[3]-100,true):c[key];
+  return '<td aria-label="'+label+' '+val+'">'+val+'</td>';
  }).join('')+'</tr>';
  return `<div class="r2-result">
   <div class="r2-result-top">${badge(a)}
@@ -115,9 +114,8 @@ function resultRow(a,i,value,added,V,T){
   <div class="r2-detail" id="comparison-${i}" hidden>
    <table class="review-allocation-compare" aria-label="Comparación de capital y peso de ${name}">
     <thead><tr>${columns.map(c=>'<th scope="col">'+c[0]+'</th>').join('')}</tr></thead>
-    <tbody>${row(1)}${row(2,'Peso en cartera')}${a.w?row(3,'Del objetivo')+row(4,'Desviación'):''}</tbody>
+    <tbody>${row(1,'Importe')}${row(2,'Peso en cartera')}${row(3,'Desviación relativa')}</tbody>
    </table>
-   <p class="relative-note">${a.w?'La desviación se mide respecto al objetivo de este activo. El 100 % indica que has alcanzado ese peso.':'Con un objetivo del 0 % no se calcula la desviación relativa ni se asigna dinero nuevo.'}</p>
   </div>
  </div>`;
 }
