@@ -24,7 +24,7 @@
   status.textContent=after===0?'Sin saldo ni aportación aún. Los pesos aparecerán cuando haya dinero.':
     (M?('Reparto simulado: '+eur.format(M)+' sin ventas. '):'Sin nueva aportación. ')+
     (Math.abs(lead.gap)<.005?'El reparto queda alineado con los objetivos al redondear a dos decimales.':
-      'Mayor desviación tras aportar: '+lead.a.short+' queda '+pct.format(Math.abs(lead.gap))+' puntos '+(lead.gap>0?'por debajo':'por encima')+' del objetivo.');
+      ''+lead.a.short+' quedaría en el '+pct.format(lead.a.w-lead.gap)+' % de la cartera. Su objetivo es el '+pct.format(lead.a.w)+' %.');
   list.forEach((a,i)=>{
    const li=node('li');li.className='rf-row';
    [[a.short||a.name,'Activo'],[percent(v[i],before),'Antes'],[eur.format(adds[i]),'Aportación'],[percent(v[i]+adds[i],after),'Después'],[pct.format(a.w)+' %','Objetivo']].forEach(([v,k])=>{

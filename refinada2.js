@@ -5,14 +5,23 @@ const $=id=>document.getElementById(id);
 const money=n=>Math.round(Number(n)||0).toLocaleString('de-DE')+' €';
 const exact=n=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const percent=n=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:2})+'%';
-const deviationNumber=new Intl.NumberFormat('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+// La cobertura compara el peso de cartera con el peso elegido para ese activo.
+function coverage(value,total,target){
+ return total>0 && target>0 ? 10000*value/total/target : null;
+}
+function asPercent(n, signed=false){
+ if(n===null || !Number.isFinite(n))return '—';
+ const x=Math.round(Math.abs(n)*100)/100;
+ return (signed && x ? (n<0?'−':'+'):'')+x.toLocaleString('es-ES',{maximumFractionDigits:2})+' %';
+}
 function driftMarkup(asset,balance,value){
  if(!(balance>0))return '';
- const gap=100*value/balance-asset.w,rounded=Math.round(Math.abs(gap)*10)/10;
- const tone=rounded===0?'even':gap<0?'under':'over',sign=tone==='even'?'':gap<0?'−':'+';
- return '<small class="r34-drift r34-drift-'+tone+'" aria-label="Desviación '+sign+deviationNumber.format(rounded)+' puntos porcentuales">Desviación <span>'+sign+deviationNumber.format(rounded)+' pp</span></small>';
+ const level=coverage(value,balance,asset.w);
+ if(level===null)return '<small class="r34-drift">Objetivo 0 %</small>';
+ const gap=level-100, label=asPercent(gap,true);
+ const tone=label==='0 %'?'even':gap<0?'under':'over';
+ return '<small class="r34-drift r34-drift-'+tone+'" aria-label="Desviación relativa al objetivo '+label+'">Desviación <span>'+label+'</span></small>';
 }
-
 const svg=(path)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">'+path+'</svg>';
 const icons={inicio:svg('<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/>'),cartera:svg('<rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6V3h8v3M3 12h18m-11 0v3h4v-3"/>'),activos:svg('<circle cx="8" cy="8" r="5"/><circle cx="16" cy="16" r="5"/>'),rebalanceo:svg('<path d="M12 3v18M3 12h18"/>'),horizonte:svg('<path d="M3 20V4m0 16h18M6 15l5-5 4 3 6-9"/>')};
 const globe=svg('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/>');
@@ -74,18 +83,43 @@ allocation=function(list,values,amount){
  }
  return whole.map(v=>v/100);
 };
-function goalCoverage(asset, value, addition, beforeTotal, afterTotal){
- if(asset.w===0)return '<p class="goal-unavailable">Objetivo del activo: 0 %</p>';
- if(!afterTotal)return '<p class="goal-unavailable">Sin saldo para comparar</p>';
- const current=beforeTotal?100*(value/beforeTotal)/(asset.w/100):null;
- const after=100*((value+addition)/afterTotal)/(asset.w/100);
- const format=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2})+' %';
- const position=n=>Math.min(100,Math.max(0,n))+'%';
+function goalCoverage(asset,level){
+ if(!asset.w)return '<p class="goal-unavailable">Sin peso objetivo</p>';
+ if(level===null)return '<p class="goal-unavailable">Sin saldo para comparar</p>';
  const color=/^#[0-9a-f]{6}$/i.test(asset.color)?asset.color:'#93bfdf';
- const marker=current===null?'':'<i style="left:'+position(current)+'"></i>';
- return '<div class="goal-coverage"><div class="goal-scale"><span>0 %</span><span>Objetivo · 100 %</span></div>'+
-  '<div class="goal-track" aria-hidden="true"><b style="width:'+position(after)+';background:'+color+'"></b>'+marker+'</div>'+
-  '<div class="goal-readings"><span>Actual <strong>'+(current===null?'—':format(current))+'</strong></span><span>Tras aportar <strong>'+format(after)+'</strong></span></div></div>';
+ return `<div class="goal-coverage">
+  <div class="goal-track" aria-hidden="true"><b style="width:${Math.min(100,level)}%;background:${color}"></b></div>
+  <div class="goal-readings"><span>Tras aportar <strong>${asPercent(level)}</strong> del objetivo</span></div>
+ </div>`;
+}
+function resultRow(a,i,value,added,V,T){
+ const after=value+added, current=coverage(value,V,a.w), next=coverage(after,T,a.w);
+ const name=esc(a.short), paused=added===0;
+ const columns=[
+  ['Actual',exact(value),asPercent(V?100*value/V:null),current],
+  ['Tras aportar',exact(after),asPercent(T?100*after/T:null),next],
+  ['Objetivo',exact(T*a.w/100),asPercent(a.w),a.w?100:null]
+ ];
+ const row=(key,label='')=>'<tr>'+columns.map(c=>{
+  const n=c[3];
+  const val=key===3?asPercent(n):key===4?asPercent(n===null?null:n-100,true):c[key];
+  return '<td>'+(label?'<small>'+label+'</small>':'')+val+'</td>';
+ }).join('')+'</tr>';
+ return `<div class="r2-result">
+  <div class="r2-result-top">${badge(a)}
+   <div class="r2-result-name"><strong>${name}</strong></div>
+   <div class="r2-result-value ${added>=10000?"wide-amount":""}"><span class="${paused?'r34-pause':''}">${paused?'Pausar':'Aportar'}</span><b>${exact(added)}</b></div>
+   <button type="button" class="asset-more" aria-label="Detalle de ${name}" aria-controls="comparison-${i}" aria-expanded="false" onclick="r2Detail(this)">+</button>
+  </div>
+  ${goalCoverage(a,next)}
+  <div class="r2-detail" id="comparison-${i}" hidden>
+   <table class="review-allocation-compare" aria-label="Comparación de capital y peso de ${name}">
+    <thead><tr>${columns.map(c=>'<th scope="col">'+c[0]+'</th>').join('')}</tr></thead>
+    <tbody>${row(1)}${row(2,'Peso en cartera')}${a.w?row(3,'Del objetivo')+row(4,'Desviación'):''}</tbody>
+   </table>
+   <p class="relative-note">${a.w?'La desviación se mide respecto al objetivo de este activo. El 100 % indica que has alcanzado ese peso.':'Con un objetivo del 0 % no se calcula la desviación relativa ni se asigna dinero nuevo.'}</p>
+  </div>
+ </div>`;
 }
 const baseCalc=calcNow;
 calcNow=function(){
@@ -95,9 +129,7 @@ calcNow=function(){
  try{baseCalc()}catch(e){$('results').textContent=e.message;$('registerContribution').disabled=true;return}
  const V=vals.reduce((z,v)=>z+v,0),adds=allocation(list,vals,A),T=V+A;
  const min=list.some((a,i)=>a.w===0&&vals[i]>0)?Infinity:Math.max(0,...list.filter(a=>a.w>0).map(a=>Number(s.hold[a.id]||0)/(a.w/100)-V));
- $('results').innerHTML=list.map((a,i)=>{const after=vals[i]+adds[i],weight=T?100*after/T:0,diff=weight-a.w,paused=adds[i]===0;
- const points=n=>{const x=Math.round(n*100)/100;return (x>0?'+':'')+x.toLocaleString('es-ES',{maximumFractionDigits:2})+' pp'};
- return '<div class="r2-result"><div class="r2-result-top">'+badge(a)+'<div class="r2-result-name"><strong>'+esc(a.short)+'</strong>'+driftMarkup(a,V,vals[i])+'</div><div class="r2-result-value"><span class="'+(paused?'r34-pause':'')+'">'+(paused?'Pausar':'Aportar')+'</span><b>'+exact(adds[i])+'</b></div><button class="asset-more" aria-label="Detalle de '+esc(a.short)+'" aria-expanded="false" onclick="r2Detail(this)">+</button></div>'+goalCoverage(a,vals[i],adds[i],V,T)+'<div class="r2-detail" hidden><table class="review-allocation-compare" aria-label="Comparación de capital y peso de '+esc(a.short)+'"><thead><tr><th scope="col">Actual</th><th scope="col">Tras aportar</th><th scope="col">Objetivo</th></tr></thead><tbody><tr><td>'+exact(vals[i])+'</td><td>'+exact(after)+'</td><td>'+exact(T*a.w/100)+'</td></tr><tr><td>'+percent(V?vals[i]/V*100:0)+'</td><td>'+percent(weight)+'</td><td>'+percent(a.w)+'</td></tr><tr class="lf-drift"><td><small>Desviación</small>'+ (V?points(100*vals[i]/V-a.w):'—')+'</td><td><small>Desviación</small>'+ (T?points(diff):'—')+'</td><td><small>Desviación</small>0 pp</td></tr></tbody></table></div></div>' }).join('');
+ $('results').innerHTML=list.map((a,i)=>resultRow(a,i,vals[i],adds[i],V,T)).join('');
  $('contrib').textContent=money(A);
  let summary=$('r2Residual');if(!summary){summary=document.createElement('details');summary.id='r2Residual';$('results').after(summary)}
  summary.hidden=false;
@@ -228,6 +260,7 @@ function freedom(values){
  $('lfEstimate').textContent=est+' Partida: '+scenarioEuro.format(values.capital)+' · '+scenarioEuro.format(values.monthly)+'/mes · rentabilidad '+scenarioRate.format(values.rate)+' % y costes '+scenarioRate.format(values.fee)+' % anuales.';
  const p=actual/t*100;
  $('faroGoalName').textContent=scenarioEuro.format(t);
+ $('faroGoalName').previousElementSibling.textContent=s.freedom?.target?'Libertad financiera':'Meta de ejemplo';
  $('faroProgress').textContent=p.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' %';
  $('faroBar').hidden=false;$('faroBar').value=Math.min(100,p);
 }
@@ -315,7 +348,7 @@ function polish(){
  });
  $('assetCatalog').innerHTML=assets().map(a=>'<article class="r2-catalog-row">'+badge(a)+'<div><h2>'+esc(a.short)+'</h2><p>'+esc(notes[a.id]||'Componente definido por ti. Comprueba su riesgo, liquidez y costes.')+'</p><span>Objetivo '+percent(a.w)+'</span></div></article>').join('')||'<p class="r2-empty">Crea tu cartera para ver aquí sus activos.</p>';
  $('editPlanFromAssets').textContent='Editar mi plan';$('editPlanFromAssets').hidden=s.type!=='custom';
- document.querySelector('#rebalanceo h1').textContent='Aportar';document.querySelector('#rebalanceo .hero p').textContent='Calcula. Tú decides y ejecutas.';
+ document.querySelector('#rebalanceo h1').textContent='Aportar';document.querySelector('#rebalanceo .hero p').hidden=true;
  document.querySelector('#rebalanceo .hero .kick').hidden=true;document.querySelector('#rebalanceo .hero .num').hidden=true;
  document.querySelector('.contribute-input .head').hidden=true;document.querySelector('.contribute-input .flow-help').hidden=true;
  $('newMoney').previousElementSibling.textContent='Nueva aportación (€)';

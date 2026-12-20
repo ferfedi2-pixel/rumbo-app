@@ -6,7 +6,7 @@ const money=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',ma
 const shortName=name=>String(name||'').replace(/^RUMBO\s+/i,'');
 const totalRow=document.createElement('div');totalRow.className='review-portfolio-total';
 totalRow.innerHTML='<span>Total de la cartera</span>';totalRow.append($('rebName'));$('r34BalanceForm').after(totalRow);
-const balanceHint=document.createElement('p');balanceHint.className='review-balance-hint';balanceHint.textContent='Antes de aportar, indica el saldo actual de cada activo.';$('r34BalanceForm').before(balanceHint);
+const balanceHint=document.createElement('p');balanceHint.className='review-balance-hint';balanceHint.textContent='Indica el saldo de cada activo. La desviación compara su peso con el objetivo que elegiste para él.';$('r34BalanceForm').before(balanceHint);
 const emptyPortfolio=document.createElement('div');emptyPortfolio.id='reviewEmptyPortfolio';emptyPortfolio.innerHTML='<h1>Cartera</h1><p>Elige un plan para empezar a registrar tus saldos.</p><button type="button" class="btn">Ver planes →</button>';
 emptyPortfolio.querySelector('button').onclick=()=>go('activos');$('cartera').append(emptyPortfolio);
 const reviewVersion=document.createElement('p');reviewVersion.className='review-version';reviewVersion.textContent='3.4 · Pendiente de revisar';document.querySelector('.r2-footer').before(reviewVersion);
