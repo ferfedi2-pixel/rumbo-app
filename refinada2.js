@@ -87,9 +87,10 @@ function goalCoverage(asset,level){
  if(!asset.w)return '<p class="goal-unavailable">Sin peso objetivo</p>';
  if(level===null)return '<p class="goal-unavailable">Sin saldo para comparar</p>';
  const color=/^#[0-9a-f]{6}$/i.test(asset.color)?asset.color:'#93bfdf';
- return `<div class="goal-coverage">
+ return `<div class="goal-coverage goal-readings">
+  <span>Tras aportar</span>
   <div class="goal-track" aria-hidden="true"><b style="width:${Math.min(100,level)}%;background:${color}"></b></div>
-  <div class="goal-readings"><span>Tras aportar <strong>${asPercent(level)}</strong></span></div>
+  <strong>${asPercent(level)}</strong>
  </div>`;
 }
 function resultRow(a,i,value,added,V,T){
@@ -106,8 +107,8 @@ function resultRow(a,i,value,added,V,T){
  }).join('')+'</tr>';
  return `<div class="r2-result">
   <div class="r2-result-top">${badge(a)}
-   <div class="r2-result-name"><strong>${name}</strong></div>
-   <div class="r2-result-value ${added>=10000?"wide-amount":""}"><span class="${paused?'r34-pause':''}">${paused?'Pausar':'Aportar'}</span><b>${exact(added)}</b></div>
+   <div class="r2-result-name"><strong>${name}</strong><span class="result-action${paused?' r34-pause':''}">${paused?'Pausar':'Aportar'}</span></div>
+   <div class="r2-result-value ${added>=10000?"wide-amount":""}"><b>${exact(added)}</b></div>
    <button type="button" class="asset-more" aria-label="Detalle de ${name}" aria-controls="comparison-${i}" aria-expanded="false" onclick="r2Detail(this)">+</button>
   </div>
   ${goalCoverage(a,next)}
