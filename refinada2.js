@@ -268,11 +268,12 @@ function freedom(values){
  else if(Number.isFinite(m)&&m<=1200){const date=new Date(now.getFullYear(),now.getMonth()+m,1);est='Plazo estimado: '+duration(m)+' · '+date.toLocaleDateString('es-ES',{month:'long',year:'numeric'})+(age!=null?' · edad aproximada: '+(age+Math.floor(m/12))+' años':'')+'.';}
  else if(Number.isFinite(m))est='El plazo estimado supera los 100 años.';
  $('lfEstimate').textContent=est+' Partida: '+scenarioEuro.format(values.capital)+' · '+scenarioEuro.format(values.monthly)+'/mes · rentabilidad '+scenarioRate.format(values.rate)+' % y costes '+scenarioRate.format(values.fee)+' % anuales.';
- const p=actual/t*100;
- $('faroGoalName').textContent=scenarioEuro.format(t);
- $('faroGoalName').previousElementSibling.textContent=s.freedom?.target?'Libertad financiera':'Meta de ejemplo';
- $('faroProgress').textContent=goalProgress(p);
- $('faroBar').hidden=false;$('faroBar').value=Math.min(100,p);
+ // La meta de ejemplo solo se muestra en Horizonte.
+ const hasGoal=Number.isFinite(s.freedom?.target) && s.freedom.target>0;
+ $('faroGoalLink').hidden=!hasGoal;
+ const p=hasGoal?actual/t*100:0;
+ $('faroProgress').textContent=hasGoal?goalProgress(p):'';
+ $('faroBar').value=Math.min(100,p);
 }
 $('lfTarget').value=targetValue();$('lfAge').value=s.freedom?.age??'';
 $('lfForm').onsubmit=e=>{e.preventDefault();s.freedom={target:$('lfTarget').valueAsNumber,age:$('lfAge').value===''?null:$('lfAge').valueAsNumber};save();renderH()};
