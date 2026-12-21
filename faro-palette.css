@@ -162,17 +162,6 @@ html.rumbo-faro body[data-page] .app #r2Nav.nav.nav svg{width:18px!important;hei
 html.rumbo-faro #faroPanel #faroTools .rf-tile{min-height:44px}
 
 html.rumbo-faro #inicio ~ * #r2Nav button.on,html.rumbo-faro body[data-page=inicio] .app #r2Nav.nav.nav button.on{background:#e3d3b9!important;color:#20303b!important}
-#lfIncome{scroll-margin:20px;margin:12px 0;padding:clamp(16px,3vw,26px);border-radius:14px;background:#efe1ca;color:#272e34;color-scheme:light}
-#lfIncome :is(h2,p,label,th,td,caption,small){color:#272e34}
-#lfIncome h2{margin:0 0 6px;font-size:1.45rem}
-#lfIncome p{font-size:.92rem;line-height:1.5;margin:8px 0}
-#lfIncome .lf-lead{margin:16px 0}#lfIncome .lf-lead strong{display:block;color:#233c4d;font-size:1.5rem}
-#lfIncome table{width:100%;border-collapse:collapse;font-size:.92rem}#lfIncome caption{text-align:left;font-weight:bold}
-#lfIncome :is(td,th){background:transparent;padding:7px 3px;border-bottom:1px solid #b9a98e;text-align:right}#lfIncome th:first-child{text-align:left}
-#lfIncome summary,#lfIncome a{color:#684524}#lfIncome summary{cursor:pointer;padding:12px 0;font-weight:650}
-#lfIncome form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}#lfIncome label{font-size:.86rem}#lfIncome input{display:block;width:100%;padding:8px;background:#faf3e6;color:#202b35;border:1px solid #89795f;border-radius:6px;min-height:44px}
-#lfIncome :focus-visible{outline:2px solid #664125;outline-offset:2px}
-
 /* Keep the scrolling page and the menu in separate rows. */
 html.rumbo-faro body[data-page]:has(#r2Nav) .app{
  display:grid!important;grid-template:"mast" auto "content" minmax(0,1fr) "menu" auto / minmax(0,1fr)!important;
@@ -191,13 +180,6 @@ html.rumbo-faro body[data-page]:has(#r2Nav) .app>#r2Nav.nav.nav{
  margin:0!important;transform:none!important;padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important;
  background:#dfd3bf!important;box-shadow:none!important
 }
-html.rumbo-faro #lfIncome .lf-progress{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-html.rumbo-faro #lfIncome .lf-progress strong{color:#243d4a;font-size:1.55rem}
-html.rumbo-faro #lfIncome .lf-progress span{color:#534c43;font-size:.88rem}
-html.rumbo-faro #lfMeter{width:100%;height:8px;display:block;accent-color:#3e6169;margin:6px 0 12px}
-html.rumbo-faro #lfIncome details{border-top:1px solid #beaf99}html.rumbo-faro #lfIncome summary{line-height:1.4;min-height:44px}
-html.rumbo-faro #lfHorizon summary{color:#f5e1c4;cursor:pointer;font-weight:650}
-
 /* Home balances */
 .rumbo-faro #faroPanel .faroTiles article{
  display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 16px 8px;container-type:inline-size
@@ -431,13 +413,65 @@ html.rumbo-faro body #inicio #faroPanel .faroTiles article.faroGoal{
 #rebalanceo #results .r2-result-top:has(.wide-amount) .asset-more{grid-column:3;grid-row:1/3}
 @media(max-width:350px){#cartera .hold .r34-drift{white-space:normal}}
 
-/* Horizonte · los rótulos ocupan su propio espacio fuera del dibujo. */
-#horizonte #lfHorizon{
- margin:8px 0 12px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none
+/* Cabeceras interiores sobre el fondo de la página. */
+:is(#horizonte,#activos) .r2-heading::before{content:none}
+:is(#horizonte,#activos) .r2-heading{padding:2px 0 24px}
+:is(#horizonte,#activos) .r2-heading h1,#ajustes .hero h1{margin:0;font-size:clamp(32px,5vw,40px);line-height:1.15}
+#ajustes>.hero,#ajustes>.grid>.card{
+ background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;min-height:0!important
 }
-#horizonte #lfHorizon summary{min-height:44px;padding:11px 0;line-height:22px}
-#horizonte #lfHorizon summary::marker{font-size:.85em;color:#efcf98}
-#horizonte #lfHorizon details[open]{padding-bottom:10px}
+#ajustes .hero::before,#ajustes .hero::after,#ajustes .kick{display:none!important}
+#ajustes .heroIn{display:block;padding:2px 0 0}
+#ajustes .hero p,#ajustes .flow-help{color:var(--faro-muted)!important;font-size:14px!important;line-height:1.5!important;font-weight:400!important}
+#ajustes>.grid>.card{border-top:1px solid #334455!important;padding-top:20px!important}
+#ajustes .actions{gap:12px}
+
+/* Horizonte · objetivo y progreso */
+#lfIncome{scroll-margin:20px;margin:0;color:var(--faro-text);font-variant-numeric:tabular-nums}
+#lfIncome h2{margin:0 0 4px;color:#c3d1db;font:500 1rem/1.4 RumboSans,sans-serif!important;letter-spacing:0}
+#lfIncome .lf-progress{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+#lfGoalTotal{color:var(--faro-text);font-size:clamp(23px,3vw,28px);line-height:1.3;letter-spacing:-.02em}
+#lfRatio{color:#efcf98;font-size:1rem;font-weight:600;overflow-wrap:anywhere}
+#lfMeter{
+ appearance:none;display:block;width:100%;height:5px;margin:10px 0 16px;
+ border:0;border-radius:5px;background:#304357;overflow:hidden;color:#efcf98
+}
+#lfMeter::-webkit-progress-bar{background:transparent}
+#lfMeter::-webkit-progress-value{background:currentColor;border-radius:5px}
+#lfMeter::-moz-progress-bar{background:#efcf98;border-radius:5px}
+#horizonte #lfHorizon{margin:0 0 16px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+#horizonte :is(#lfIncome,#lfHorizon) summary{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ list-style:none;min-height:46px;padding:11px 2px 11px 0;font-size:.94rem;line-height:1.4;
+ font-weight:550;color:#e0e8ee;cursor:pointer
+}
+#horizonte :is(#lfIncome,#lfHorizon) summary::-webkit-details-marker{display:none}
+#horizonte :is(#lfIncome,#lfHorizon) summary::after{
+ content:"";width:7px;height:7px;flex:none;margin:0 3px 4px 0;
+ border:solid #efcf98;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)
+}
+#horizonte :is(#lfIncome,#lfHorizon) details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+#horizonte :is(#lfIncome,#lfHorizon) details[open]{padding-bottom:10px}
+#lfHorizon>details,#lfIncome details details{border-top:1px solid #304153}
+#horizonte #lfIncome details details summary{color:#c3d1db;font-size:.9rem}
+#lfIncome :is(p,label,th,td,caption,small){color:#cbd9e3}
+#lfIncome p{font-size:.92rem;line-height:1.5;margin:8px 0}
+#lfIncome .lf-lead{margin:6px 0 16px}
+#lfIncome .lf-lead strong{display:block;color:#77e1c4;font-size:1.4rem}
+#lfIncome table{width:100%;border-collapse:collapse;font-size:.88rem;overflow-wrap:anywhere}
+#lfIncome caption{text-align:left;font-weight:600}
+#lfIncome :is(td,th){background:transparent;padding:8px 3px;text-align:right}
+#lfIncome th:first-child{text-align:left}
+#lfIncome thead th:nth-child(2){white-space:nowrap}
+#lfIncome tr+tr,#lfIncome tbody{border-top:1px solid #304153}
+#lfIncome a{color:#efcf98}
+#lfIncome form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+#lfIncome label{font-size:.86rem}
+#lfIncome input,#lfHorizon input{background:var(--faro-field)!important;color:var(--faro-text);border:1px solid #637d94!important;min-height:44px}
+#lfIncome input{display:block;width:100%;padding:8px;margin-top:5px}
+#horizonte :is(#lfIncome,#lfHorizon) :focus-visible{outline:2px solid #77e1c4!important;outline-offset:2px!important}
+
+/* Horizonte · los rótulos ocupan su propio espacio fuera del dibujo. */
 #r2Projection{container-type:inline-size;font-variant-numeric:tabular-nums}
 #horizonte #r2Projection .r2-capital{
  gap:4px;padding:6px 0 0;text-align:center;border-radius:0;

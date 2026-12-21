@@ -186,8 +186,8 @@ const targetValue=()=>s.freedom?.target||300000;
 
 const drawBox=document.createElement('section');
 drawBox.id='lfIncome';drawBox.tabIndex=-1;
-drawBox.innerHTML=`<h2>Libertad financiera</h2><div class="lf-progress"><strong id="lfGoalTotal"></strong><span id="lfRatio"></span></div><progress id="lfMeter" max="100" aria-label="Objetivo cubierto"></progress>
-<details id="lfDisclosure"><summary>¿Cuánto podría retirar al alcanzar mi objetivo?</summary>
+drawBox.innerHTML=`<h2>Libertad financiera</h2><div class="lf-progress"><strong id="lfGoalTotal"></strong><span id="lfRatio"></span></div><progress id="lfMeter" max="100" aria-label="Progreso del objetivo"></progress>
+<details id="lfDisclosure"><summary>Retiradas al alcanzar el objetivo</summary>
 <div id="lfIncomeResult" aria-live="polite"></div>
 <details><summary>Hasta la pensión</summary><div id="lfBridge"></div></details>
 <details id="lfOptions"><summary>Editar valores</summary><form id="lfDrawForm">
@@ -222,7 +222,7 @@ function renderIncome(v){
  const row=(phase,draw,end)=>'<tr><th scope="row">'+phase+'</th><td>'+euros(draw)+'</td><td>'+euros(end)+'</td></tr>';
  const covered=total()/target*100;
  $('lfGoalTotal').textContent=euros(target);
- $('lfRatio').textContent=scenarioRate.format(Math.round(covered*10)/10)+' % cubierto';
+ $('lfRatio').textContent=scenarioRate.format(Math.round(covered*10)/10)+' %';
  $('lfMeter').value=Math.min(100,covered);
  $('lfIncomeResult').innerHTML=monthly>=0?'<p class="lf-lead"><strong>'+euros(monthly)+'/mes</strong>Brutos estimados para conservar el capital real.</p>':'<p>El capital pierde poder adquisitivo incluso sin retiradas.</p>';
  $('lfBridge').innerHTML='<table><caption>Euros del inicio de las retiradas</caption><thead><tr><th>Etapa</th><th>Bruto/mes</th><th>Saldo final</th></tr></thead><tbody>'+(opts.bridge?row('Puente · '+opts.bridge+' años',opts.first,atPension):'')+(opts.bridge<30?row('Pensión · '+(30-opts.bridge)+' años',opts.second,balance):'')+'</tbody></table>'+(shortfall?'<p>Saldo insuficiente en el mes '+shortfall+'.</p>':'');
