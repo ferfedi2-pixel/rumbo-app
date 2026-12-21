@@ -434,16 +434,15 @@ html.rumbo-faro body #inicio #faroPanel .faroTiles article.faroGoal{
 /* Horizonte · los rótulos ocupan su propio espacio fuera del dibujo. */
 #r2Projection{container-type:inline-size;font-variant-numeric:tabular-nums}
 #horizonte #r2Projection .r2-capital{
- gap:6px;padding:18px;text-align:center;border-radius:17px;
+ gap:6px;padding:22px 14px 16px;text-align:center;border-radius:17px;
  background:linear-gradient(120deg,#1d3744,#152736);border-color:#35505e
 }
-#r2Projection .r2-capital>span{font-size:15px;color:#d5e5ea}
 #r2Projection .r2-capital>strong{font-size:clamp(30px,10.5cqi,50px)!important;color:#77e1c4;overflow-wrap:anywhere}
-#r2Projection .r2-capital>small{font-size:13px;color:#b9cbd6}
+#r2Projection .r2-capital>small{font-size:14px;line-height:1.35;color:#c1d3dc}
 #r2Projection .projection-figure{
- display:grid;grid-template-columns:max-content minmax(0,1fr);
- grid-template-rows:clamp(148px,47cqi,280px) 16px;
- gap:11px 9px;margin:27px 3px 20px 0;
+ display:grid;grid-template-columns:minmax(1.2em,max-content) minmax(0,1fr);
+ grid-template-rows:clamp(165px,53cqi,305px) 16px;
+ gap:11px 8px;margin:25px 3px 20px 0;
  color:#bdccd9;font:400 clamp(11px,3.2cqi,14px)/16px RumboSans,sans-serif;
  font-variant-numeric:tabular-nums
 }

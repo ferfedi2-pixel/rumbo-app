@@ -266,11 +266,12 @@ function freedom(values){
 $('lfTarget').value=targetValue();$('lfAge').value=s.freedom?.age??'';
 $('lfForm').onsubmit=e=>{e.preventDefault();s.freedom={target:$('lfTarget').valueAsNumber,age:$('lfAge').value===''?null:$('lfAge').valueAsNumber};save();renderH()};
 const horizonYears=n=>n+(n===1?' año':' años');
-const axisMillions=new Intl.NumberFormat('es-ES',{maximumFractionDigits:3,useGrouping:'always'});
+const axisNumber=new Intl.NumberFormat('es-ES',{maximumFractionDigits:3,useGrouping:'always'});
 function axisMoney(n){
- if(n>=1e12)return n.toExponential(2).replace('.',',')+' €';
- if(n>=1e6)return axisMillions.format(n/1e6)+' M€';
- return money(n);
+ if(n>=1e12)return n.toExponential(2).replace('.',',');
+ if(n>=1e6)return axisNumber.format(n/1e6)+'M';
+ if(n>=1000)return axisNumber.format(n/1000)+'k';
+ return axisNumber.format(n);
 }
 function projectionChart(points,years){
  const end=points.at(-1), peak=Math.max(1,...points.flatMap(p=>[p.v,p.p]));
@@ -286,8 +287,8 @@ function projectionChart(points,years){
  const diff=Math.round(end.v-end.p);
  const gain=(diff>0?'+':diff<0?'−':'')+money(Math.abs(diff));
  return `<div class="r2-capital">
-  <span>Patrimonio estimado</span><strong>${money(end.v)}</strong>
-  <small>${horizonYears(years)} · Euros nominales</small>
+  <strong>${money(end.v)}</strong>
+  <small>${horizonYears(years)}</small>
  </div>
  <div class="projection-figure" role="img" aria-label="Proyección a ${horizonYears(years)}. Patrimonio estimado en verde, ${money(end.v)}. Capital invertido en dorado, ${money(end.p)}.">
   <div class="projection-axis">${ticks.map(n=>'<span>'+axisMoney(n)+'</span>').join('')}</div>
