@@ -16,9 +16,6 @@ html.rumbo-faro body[data-page=inicio]:has(#r2Nav) .app>.top,
 html.rumbo-faro body[data-page=inicio] .app>.top{
  background:var(--faro-panel)!important;border-color:var(--faro-line)!important
 }
-html.rumbo-faro body[data-page=inicio] .app #r2Nav.nav.nav button.on{
- background:#342d31!important;color:var(--faro-accent)!important
-}
 .rumbo-faro #faroPanel,.rumbo-faro #faroTools{color:var(--faro-text)}
 .rumbo-faro #faroPanel :is(.faroTiles article,.faroLearn),
 .rumbo-faro #faroTools{background:var(--faro-panel);border-color:var(--faro-line)}
@@ -115,15 +112,6 @@ html.rumbo-faro{
  --paper:#efe1ca;--paper-shade:#e6d5b9;--paper-ink:#272e34;--paper-muted:#565047;
  --paper-link:#75431f;--paper-line:#c4ae8c
 }
-html.rumbo-faro body #inicio #faroPanel .faroTiles article{
- background:var(--paper)!important;border-color:var(--paper-line)!important;color:var(--paper-ink)!important;
- box-shadow:0 3px 12px #07111a26;border-radius:12px
-}
-html.rumbo-faro body #inicio #faroPanel .faroTiles article.faroGoal{background:var(--paper-shade)!important}
-html.rumbo-faro body #inicio #faroPanel .faroTiles article :is(strong,b){color:var(--paper-ink)!important}
-html.rumbo-faro body #inicio #faroPanel .faroTiles article :is(p,.faroOver){color:var(--paper-muted)!important}
-html.rumbo-faro body #inicio #faroPanel .faroTiles article :is(a,button){color:var(--paper-link)!important}
-html.rumbo-faro body #inicio #faroPanel .faroTiles progress{accent-color:var(--paper-link)}
 html.rumbo-faro .faro-cuaderno .casebook{
  background:var(--paper);border:1px solid var(--paper-line);color:var(--paper-ink);
  padding:clamp(18px,3vw,30px);box-shadow:0 6px 22px #08121838
@@ -147,21 +135,9 @@ html.rumbo-faro #activos #models article.model{
 }
 html.rumbo-faro #activos #models article.model.sel{outline:2px solid var(--plan-edge);outline-offset:2px}
 html.rumbo-faro #activos #models article.model h3{color:var(--plan-edge)!important}
-html.rumbo-faro body[data-page] .app #r2Nav.nav.nav{
- background:#263746!important;border:1px solid #677988!important;box-shadow:0 3px 14px #08101b66!important;
- border-radius:12px!important;min-height:50px!important;padding:2px!important;backdrop-filter:none!important
-}
-html.rumbo-faro body[data-page] .app #r2Nav.nav.nav button{
- color:#b3bfc9!important;font-weight:500!important;min-height:44px!important;gap:2px!important
-}
-html.rumbo-faro body[data-page] .app #r2Nav.nav.nav button.on{
- background:#e3d3b9!important;color:#20303b!important;font-weight:700!important;
- text-decoration:none;border-radius:9px!important
-}
 html.rumbo-faro body[data-page] .app #r2Nav.nav.nav svg{width:18px!important;height:18px!important}
 html.rumbo-faro #faroPanel #faroTools .rf-tile{min-height:44px}
 
-html.rumbo-faro #inicio ~ * #r2Nav button.on,html.rumbo-faro body[data-page=inicio] .app #r2Nav.nav.nav button.on{background:#e3d3b9!important;color:#20303b!important}
 /* Keep the scrolling page and the menu in separate rows. */
 html.rumbo-faro body[data-page]:has(#r2Nav) .app{
  display:grid!important;grid-template:"mast" auto "content" minmax(0,1fr) "menu" auto / minmax(0,1fr)!important;
@@ -176,9 +152,9 @@ html.rumbo-faro body[data-page] .app>main{
 }
 html.rumbo-faro body[data-page]:has(#r2Nav) .app>#r2Nav.nav.nav{
  grid-area:menu;position:static!important;inset:auto!important;width:100%!important;max-width:none!important;
- border:0!important;border-top:1px solid #546775!important;border-radius:0!important;
+ border:0!important;border-top:1px solid #304357!important;border-radius:0!important;
  margin:0!important;transform:none!important;padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important;
- background:#dfd3bf!important;box-shadow:none!important
+ background:#172738!important;min-height:54px!important;box-shadow:none!important;backdrop-filter:none!important
 }
 /* Home balances */
 .rumbo-faro #faroPanel .faroTiles article{
@@ -196,10 +172,11 @@ html.rumbo-faro body[data-page]:has(#r2Nav) .app>#r2Nav.nav.nav{
 @media(max-width:640px){.rumbo-faro #faroPanel .faroTiles{grid-template-columns:minmax(0,1fr)}}
 
 html.rumbo-faro body[data-page]:has(#r2Nav) .app>#r2Nav.nav.nav button{
- color:#3e4449!important;background:transparent!important
+ color:#a8b8c8!important;background:transparent!important;min-height:44px!important;padding:4px 1px!important;
+ border-radius:9px!important;gap:3px!important;font-weight:500!important
 }
 html.rumbo-faro body[data-page]:has(#r2Nav) .app>#r2Nav.nav.nav button.on{
- background:#273e4d!important;color:#fff4de!important
+ background:#213649!important;color:#efcf98!important;font-weight:700!important
 }
 html.rumbo-faro #horizonte #r2YearInput{
  appearance:none;width:100%;height:44px;padding:0!important;margin:0;
@@ -230,6 +207,18 @@ html.rumbo-faro body[data-page=inicio] .top #appMenuBtn{min-width:44px;min-heigh
 }
 #inicio #faroPanel .faroArt{position:absolute;inset:0;grid-area:auto;z-index:-1;display:block}
 #inicio #faroPanel .faroArt img{height:100%;width:100%;object-fit:cover;object-position:72% 11%}
+/* Recortes referidos al lienzo original de 850 × 425 y al mismo encuadre que object-fit:cover. */
+#inicio #faroPanel .faroArt{container-type:size}
+#inicio #faroPanel .faroArt img[class^="faro-"]{
+ position:absolute;top:11%;left:72%;width:max(100%,200cqh);height:auto;max-width:none;
+ transform:translate(-72%,-11%);pointer-events:none
+}
+#inicio #faroPanel .faroArt .faro-sky{
+ clip-path:ellipse(5.05% 10.1% at 88.5% 16.2%);translate:-11% 0
+}
+#inicio #faroPanel .faroArt .faro-sun{
+ clip-path:ellipse(4.79% 9.58% at 77.5% 16.2%);translate:4% 0
+}
 #inicio #faroPanel .faroArt::after{
  content:"";position:absolute;inset:0;
  background:linear-gradient(90deg,rgba(8,26,43,.9),rgba(8,26,43,.53) 39%,transparent 71%),linear-gradient(0deg,#07182685,transparent 58%)
@@ -239,42 +228,48 @@ html.rumbo-faro body[data-page=inicio] .top #appMenuBtn{min-width:44px;min-heigh
 #inicio #faroPanel .faroHero em{display:block;color:#ffdda5;font-weight:400}
 #inicio #faroPanel .faroCta{background:#ffcf94;color:#282117;border-radius:12px;gap:14px;padding:11px 17px}
 #inicio #faroPanel .faroCta:hover{background:#ffe0b6}
-#inicio #faroPanel .faroTiles{gap:0;background:#f4e8d3;margin:14px 0;border-radius:16px;overflow:hidden}
+#inicio #faroPanel .faroTiles{gap:0;background:linear-gradient(110deg,#142334,#121f30);margin:14px 0;border-radius:12px}
 html.rumbo-faro body #inicio #faroPanel .faroTiles article:is(:first-child,.faroGoal){
  background:none!important;border:0!important;border-radius:0;box-shadow:none;
  display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;gap:6px 12px;
  align-items:center;text-align:left;justify-items:start;padding:18px 22px;min-height:0
 }
 html.rumbo-faro body #inicio #faroPanel .faroTiles article.faroGoal{
- border-left:1px solid #cebea7!important
+ border-left:1px solid #304357!important
 }
-#inicio #faroPanel .faroTiles .faroOver{grid-column:1/-1;font:700 11px/1.35 RumboSans,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+#inicio #faroPanel .faroTiles article :is(strong,b){color:#f6f1e8!important}
+#inicio #faroPanel .faroTiles article :is(p,.faroOver){color:#bdccda!important}
+#inicio #faroPanel .faroTiles article :is(button,a,#faroProgress){color:#efcf98!important}
+#inicio #faroPanel .faroTiles .faroOver{grid-column:1;grid-row:1;font:700 11px/1.35 RumboSans,sans-serif;letter-spacing:.13em;text-transform:uppercase}
 #inicio #faroPanel .faroTiles :is(#faroSaldo,#faroGoalName){
- font:700 clamp(24px,7cqi,38px)/1.12 RumboSans,sans-serif;letter-spacing:-.045em;
+ font:700 clamp(27px,8cqi,38px)/1.12 RumboSans,sans-serif;letter-spacing:-.045em;
  margin:0;padding:0;grid-column:1/-1;min-width:0;max-width:100%;text-align:left
 }
-#inicio #faroPanel .faroTiles #faroGoalName{font-weight:500}
+#inicio #faroPanel .faroTiles #faroGoalName{font-size:clamp(23px,6cqi,30px);font-weight:550}
 #inicio #faroPanel .faroTiles :is(button,a){
  grid-row:1;grid-column:2;font:700 13px/1.3 RumboSans,sans-serif;
  text-decoration:none;min-height:44px;margin:-11px 0;justify-self:end;gap:6px
 }
 #inicio #faroPanel .faroTiles :is(button,a)::after{content:"›";font-size:20px;line-height:1}
-#inicio #faroPanel .faroTiles .faroOver{grid-column:1;grid-row:1}
 #inicio #faroPanel #faroPlan{display:block;font:500 14px/1.4 RumboSans,sans-serif;margin:0;overflow-wrap:anywhere;grid-column:1/-1}
-#inicio #faroPanel #faroBar{appearance:none;max-width:none;width:100%;height:7px;overflow:hidden;border-radius:8px;margin:0;background:#d8cab5}
-#inicio #faroBar::-webkit-progress-bar{background:#d8cab5}
-#inicio #faroBar::-webkit-progress-value{background:#27786e;border-radius:8px}
-#inicio #faroBar::-moz-progress-bar{background:#27786e}
-#inicio #faroPanel #faroProgress{font-size:14px;font-weight:700;margin:0;justify-self:end}
+#inicio #faroPanel #faroBar{grid-column:1/-1;max-width:none;width:100%;margin:5px 0 2px}
+#inicio #faroPanel #faroProgress{font-size:16px;font-weight:600;margin:0;justify-self:end;align-self:baseline;grid-column:2;grid-row:2}
+#inicio #faroPanel .faroTiles .faroGoal #faroGoalName{grid-column:1;align-self:baseline}
+#inicio #faroPanel .faroTiles .faroGoal{grid-template-columns:minmax(0,1fr) minmax(94px,max-content)}
+#inicio #faroPanel .faroTiles strong,#inicio #faroProgress{overflow-wrap:anywhere}
 @media(max-width:700px){
  #inicio #faroPanel .faroHero{min-height:clamp(198px,56vw,270px)}
  #inicio #faroPanel .faroTiles{grid-template-columns:1fr;margin:12px 0}
- html.rumbo-faro body #inicio #faroPanel .faroTiles article:is(:first-child,.faroGoal){padding:15px 17px;gap:5px 8px}
- html.rumbo-faro body #inicio #faroPanel .faroTiles article.faroGoal{border:0!important;border-top:1px solid #cebea7!important}
+ html.rumbo-faro body #inicio #faroPanel .faroTiles article:is(:first-child,.faroGoal){padding:15px 12px;gap:5px 8px}
+ html.rumbo-faro body #inicio #faroPanel .faroTiles article.faroGoal{border:0!important;border-top:1px solid #304357!important}
  #inicio #faroPanel .faroTiles #faroSaldo{font-size:clamp(29px,10cqi,38px)}
- #inicio #faroPanel .faroTiles #faroGoalName{font-size:25px}
+ #inicio #faroPanel .faroTiles #faroGoalName{font-size:23px}
  #inicio #faroPanel .faroHero h1{font-size:clamp(32px,9.3vw,42px)}
  #inicio #faroPanel .faroTiles .faroOver{font-size:10px;letter-spacing:.1em}
+}
+@media(max-width:430px) and (max-height:740px){
+ html.rumbo-faro body #inicio #faroPanel .faroTiles article:is(:first-child,.faroGoal){padding-block:12px}
+ #inicio #faroPanel .faroTiles{margin:10px 0}
 }
 @media(min-width:701px) and (max-width:940px){
  #inicio #faroPanel .faroTiles .faroOver{font-size:10px;letter-spacing:.05em}
@@ -427,23 +422,24 @@ html.rumbo-faro body #inicio #faroPanel .faroTiles article.faroGoal{
 #ajustes .actions{gap:12px}
 
 /* Horizonte · objetivo y progreso */
+#horizonte .r2-heading h1{color:#f4dfbb}
 #lfIncome{scroll-margin:20px;margin:0;color:var(--faro-text);font-variant-numeric:tabular-nums}
 #lfIncome h2{margin:0 0 4px;color:#c3d1db;font:500 1rem/1.4 RumboSans,sans-serif!important;letter-spacing:0}
 #lfIncome .lf-progress{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
 #lfGoalTotal{color:var(--faro-text);font-size:clamp(23px,3vw,28px);line-height:1.3;letter-spacing:-.02em}
 #lfRatio{color:#efcf98;font-size:1rem;font-weight:600;overflow-wrap:anywhere}
-#lfMeter{
+:is(#lfMeter,#inicio #faroBar){
  appearance:none;display:block;width:100%;height:5px;margin:10px 0 16px;
  border:0;border-radius:5px;background:#304357;overflow:hidden;color:#efcf98
 }
-#lfMeter::-webkit-progress-bar{background:transparent}
-#lfMeter::-webkit-progress-value{background:currentColor;border-radius:5px}
-#lfMeter::-moz-progress-bar{background:#efcf98;border-radius:5px}
+:is(#lfMeter,#inicio #faroBar)::-webkit-progress-bar{background:transparent}
+:is(#lfMeter,#inicio #faroBar)::-webkit-progress-value{background:currentColor;border-radius:5px}
+:is(#lfMeter,#inicio #faroBar)::-moz-progress-bar{background:#efcf98;border-radius:5px}
 #horizonte #lfHorizon{margin:0 0 16px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
 #horizonte :is(#lfIncome,#lfHorizon) summary{
  display:flex;align-items:center;justify-content:space-between;gap:10px;
  list-style:none;min-height:46px;padding:11px 2px 11px 0;font-size:.94rem;line-height:1.4;
- font-weight:550;color:#e0e8ee;cursor:pointer
+ font-weight:500;color:#e0e8ee;cursor:pointer
 }
 #horizonte :is(#lfIncome,#lfHorizon) summary::-webkit-details-marker{display:none}
 #horizonte :is(#lfIncome,#lfHorizon) summary::after{
@@ -482,7 +478,7 @@ html.rumbo-faro body #inicio #faroPanel .faroTiles article.faroGoal{
 #r2Projection .projection-figure{
  display:grid;grid-template-columns:minmax(1.2em,max-content) minmax(0,1fr);
  grid-template-rows:clamp(165px,53cqi,305px) 16px;
- gap:11px 8px;margin:22px 3px 20px 0;
+ gap:11px 8px;margin:20px 3px 24px 0;scroll-margin-block:18px;
  color:#bdccd9;font:400 clamp(11px,3.2cqi,14px)/16px RumboSans,sans-serif;
  font-variant-numeric:tabular-nums
 }
@@ -504,3 +500,19 @@ html.rumbo-faro body #inicio #faroPanel .faroTiles article.faroGoal{
 }
 #horizonte #r2Projection .r2-projection-totals div:last-child strong{color:#77e1c4}
 #horizonte #r2Projection .r2-projection-totals .projection-loss:last-child strong{color:#ffabb2}
+
+/* Dejar los años a la vista en pantallas bajas con la navegación fija. */
+@media(max-height:910px){
+ #horizonte .r2-heading{padding-bottom:18px}
+ #horizonte #lfHorizon{margin-bottom:10px}
+ #r2Projection .projection-figure{
+  grid-template-rows:clamp(128px,min(53cqi,100dvh - clamp(546px,520px + 8cqi,576px) - env(safe-area-inset-bottom)),305px) 16px
+ }
+}
+@media(max-height:680px) and (max-width:480px){
+ #horizonte .r2-heading{padding-bottom:12px}
+ #horizonte #lfMeter{margin-bottom:8px}
+ #horizonte #lfHorizon{margin-bottom:4px}
+ #horizonte #r2Projection .r2-capital{padding-top:0}
+ #r2Projection .projection-figure{margin-top:15px}
+}

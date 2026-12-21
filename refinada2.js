@@ -26,6 +26,16 @@ const svg=(path)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const icons={inicio:svg('<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/>'),cartera:svg('<rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6V3h8v3M3 12h18m-11 0v3h4v-3"/>'),activos:svg('<circle cx="8" cy="8" r="5"/><circle cx="16" cy="16" r="5"/>'),rebalanceo:svg('<path d="M12 3v18M3 12h18"/>'),horizonte:svg('<path d="M3 20V4m0 16h18M6 15l5-5 4 3 6-9"/>')};
 const globe=svg('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/>');
 function badge(a){return '<span class="asset-symbol" style="--asset:'+esc(a.color)+'">'+(a.id==='btc'?'<img src="/assets/coins/btc.svg" alt="">':a.id==='eth'?'<img src="/assets/coins/eth.png" alt="">':a.id==='world'||a.id==='em'?globe:a.id==='bonds'?svg('<path d="M4 9h16M3 21h18M5 9v12m7-12v12m7-12v12M3 7l9-4 9 4z"/>'):esc(a.short.slice(0,1)))+'</span>'}
+// Mantener fijo el faro. Dos recortes de la propia ilustración restauran el cielo y desplazan el disco.
+const landscape=document.querySelector('#faroPanel .faroArt img');
+if(landscape && CSS.supports('width','1cqh') && CSS.supports('clip-path','ellipse(1% 2% at 50% 50%)')){
+ for(const layer of ['sky','sun']){
+  const detail=landscape.cloneNode(false);
+  detail.alt='';
+  detail.className='faro-'+layer;
+  landscape.parentElement.append(detail);
+ }
+}
 const nav=document.querySelector('.nav');nav.id='r2Nav';
 nav.innerHTML=[['inicio','Inicio'],['cartera','Cartera'],['rebalanceo','Aportar'],['horizonte','Horizonte']].map(([id,name])=>'<button data-v="'+id+'" aria-label="'+name+'">'+icons[id]+'<span>'+name+'</span></button>').join('');
 nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -214,6 +224,7 @@ function incomeProjection(target,rate,fee,opts){
  }
  return {monthly:target*(factor-1),atPension,balance,shortfall};
 }
+const goalProgress=value=>scenarioRate.format(Math.round(value*10)/10)+' %';
 function renderIncome(v){
  const target=targetValue(),rate=drawRate(v),opts={...drawDefaults,...s.drawdown};
  const {monthly,atPension,balance,shortfall}=incomeProjection(target,rate,v.fee,opts);
@@ -222,7 +233,7 @@ function renderIncome(v){
  const row=(phase,draw,end)=>'<tr><th scope="row">'+phase+'</th><td>'+euros(draw)+'</td><td>'+euros(end)+'</td></tr>';
  const covered=total()/target*100;
  $('lfGoalTotal').textContent=euros(target);
- $('lfRatio').textContent=scenarioRate.format(Math.round(covered*10)/10)+' %';
+ $('lfRatio').textContent=goalProgress(covered);
  $('lfMeter').value=Math.min(100,covered);
  $('lfIncomeResult').innerHTML=monthly>=0?'<p class="lf-lead"><strong>'+euros(monthly)+'/mes</strong>Brutos estimados para conservar el capital real.</p>':'<p>El capital pierde poder adquisitivo incluso sin retiradas.</p>';
  $('lfBridge').innerHTML='<table><caption>Euros del inicio de las retiradas</caption><thead><tr><th>Etapa</th><th>Bruto/mes</th><th>Saldo final</th></tr></thead><tbody>'+(opts.bridge?row('Puente · '+opts.bridge+' años',opts.first,atPension):'')+(opts.bridge<30?row('Pensión · '+(30-opts.bridge)+' años',opts.second,balance):'')+'</tbody></table>'+(shortfall?'<p>Saldo insuficiente en el mes '+shortfall+'.</p>':'');
@@ -260,7 +271,7 @@ function freedom(values){
  const p=actual/t*100;
  $('faroGoalName').textContent=scenarioEuro.format(t);
  $('faroGoalName').previousElementSibling.textContent=s.freedom?.target?'Libertad financiera':'Meta de ejemplo';
- $('faroProgress').textContent=p.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' %';
+ $('faroProgress').textContent=goalProgress(p);
  $('faroBar').hidden=false;$('faroBar').value=Math.min(100,p);
 }
 $('lfTarget').value=targetValue();$('lfAge').value=s.freedom?.age??'';
